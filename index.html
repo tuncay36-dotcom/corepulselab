@@ -17,25 +17,25 @@
             --card-bg: #0e1814;
             --card-inner: #14221c;
             --border-green: #1d342b;
-            --border-gold: rgba(245, 158, 11, 0.5);
+            --border-gold: rgba(245, 158, 11, 0.55);
             --emerald: #10b981;
             --emerald-dark: #059669;
             --gold: #fbbf24;
             --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
             --emerald-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
+            --text-main: #ffffff;
+            --text-muted: #e2e8f0;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; -webkit-tap-highlight-color: transparent; }
 
         body {
             background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at top center, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+            background-image: radial-gradient(circle at top center, rgba(16, 185, 129, 0.16) 0%, transparent 60%);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 92px;
-            font-size: 15px;
+            padding-bottom: 95px;
+            font-size: 16px;
         }
 
         .top-bar {
@@ -44,7 +44,7 @@
             align-items: center;
             padding: 12px 14px;
             background: rgba(9, 16, 13, 0.96);
-            border-bottom: 1px solid var(--border-gold);
+            border-bottom: 1.5px solid var(--border-gold);
             position: sticky;
             top: 0;
             z-index: 50;
@@ -58,11 +58,11 @@
             align-items: center;
             gap: 6px;
             background: var(--card-inner);
-            border: 1px solid var(--border-gold);
+            border: 1.5px solid var(--border-gold);
             padding: 7px 11px;
             border-radius: 10px;
-            font-weight: 800;
-            font-size: 14px;
+            font-weight: 900;
+            font-size: 15px;
             color: var(--gold);
         }
 
@@ -71,11 +71,11 @@
         .top-icons { display: flex; gap: 6px; align-items: center; }
 
         .icon-btn {
-            height: 38px;
-            min-width: 38px;
-            padding: 0 8px;
+            height: 40px;
+            min-width: 40px;
+            padding: 0 10px;
             background: var(--card-inner);
-            border: 1px solid var(--border-gold);
+            border: 1.5px solid var(--border-gold);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -83,39 +83,53 @@
             color: var(--gold);
             cursor: pointer;
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 900;
         }
 
         .container { padding: 14px; }
+
+        .vip-highlight-banner {
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.25) 0%, rgba(16, 185, 129, 0.25) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+            cursor: pointer;
+        }
 
         .power-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 14px;
+            font-size: 15px;
             margin-bottom: 10px;
-            font-weight: 600;
+            font-weight: 800;
         }
-        .power-val { color: var(--gold); font-weight: 800; font-family: monospace; font-size: 15px; }
-        .ping-val { color: var(--emerald); font-weight: 800; font-size: 12px; }
+        .power-val { color: var(--gold); font-weight: 900; font-family: monospace; font-size: 16px; }
+        .ping-val { color: var(--emerald); font-weight: 900; font-size: 13px; }
 
-        /* Büyük Ana Sayaç Kutusu */
         .miner-box {
             background: linear-gradient(145deg, #11221b 0%, #0b1410 100%);
-            border: 1.5px solid var(--border-gold);
+            border: 2px solid var(--border-gold);
             border-radius: 18px;
             padding: 18px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.16);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
             margin-bottom: 12px;
         }
 
         .live-counter {
             font-family: "Courier New", Courier, monospace;
-            font-size: 31px;
+            font-size: 32px;
             font-weight: 900;
             background: var(--gold-gradient);
             -webkit-background-clip: text;
@@ -123,7 +137,7 @@
             letter-spacing: -1px;
             line-height: 1.1;
         }
-        .unit-label { font-size: 14px; color: var(--emerald); font-weight: 800; margin-top: 4px; }
+        .unit-label { font-size: 15px; color: var(--emerald); font-weight: 900; margin-top: 4px; }
 
         .btn-collect {
             background: var(--gold-gradient);
@@ -132,7 +146,7 @@
             padding: 14px 20px;
             border-radius: 12px;
             font-weight: 900;
-            font-size: 16px;
+            font-size: 17px;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
             white-space: nowrap;
@@ -145,14 +159,14 @@
             border-radius: 10px;
             padding: 10px 12px;
             margin-bottom: 14px;
-            font-size: 13px;
+            font-size: 14px;
+            font-weight: 700;
             color: var(--text-muted);
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        /* 8'li Cihaz Izgarası */
         .rig-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -162,7 +176,7 @@
 
         .rig-card {
             background: linear-gradient(180deg, #13201b 0%, #0c1411 100%);
-            border: 1px solid var(--border-green);
+            border: 1.5px solid var(--border-green);
             border-radius: 12px;
             padding: 9px 4px;
             text-align: center;
@@ -170,25 +184,36 @@
         }
         .rig-card.owned {
             border-color: var(--gold);
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, rgba(16, 185, 129, 0.1) 100%);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.2) 0%, rgba(16, 185, 129, 0.12) 100%);
         }
         .rig-art { height: 54px; display: flex; align-items: center; justify-content: center; }
-        .rig-count { font-size: 12px; color: var(--text-muted); font-weight: 800; margin: 3px 0; }
+        .rig-count { font-size: 13px; color: var(--text-muted); font-weight: 900; margin: 3px 0; }
         .rig-card.owned .rig-count { color: var(--gold); }
-        .rig-price { font-size: 11px; font-weight: 800; color: var(--emerald); line-height: 1.2; }
+        .rig-price { font-size: 12px; font-weight: 900; color: var(--emerald); line-height: 1.2; }
 
         .section-card {
             background: var(--card-bg);
-            border: 1px solid var(--border-green);
+            border: 1.5px solid var(--border-green);
             border-radius: 16px;
             padding: 16px;
             margin-bottom: 14px;
         }
         .section-card.gold-border { border-color: var(--border-gold); }
 
-        .section-title { font-size: 18px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
-        .section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45; }
+        .section-title { font-size: 19px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+        .section-sub { font-size: 15px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45; }
 
+        .withdraw-warning-box {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1.5px solid #ef4444;
+            color: #fca5a5;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
         .task-item {
             display: flex;
             justify-content: space-between;
@@ -198,41 +223,42 @@
         }
         .task-left { display: flex; align-items: center; gap: 12px; }
         .task-icon {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: var(--card-inner);
-            border: 1px solid var(--border-gold);
+            border: 1.5px solid var(--border-gold);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 19px;
         }
-        .task-name { font-size: 15px; font-weight: 700; color: #fff; }
-        .task-reward { font-size: 14px; color: var(--emerald); font-weight: 800; }
+        .task-name { font-size: 16px; font-weight: 800; color: #fff; }
+        .task-reward { font-size: 15px; color: var(--emerald); font-weight: 900; }
 
         .btn-go {
             background: var(--emerald-gradient);
             color: #fff;
             border: none;
-            padding: 10px 18px;
+            padding: 11px 18px;
             border-radius: 10px;
-            font-weight: 800;
-            font-size: 14px;
+            font-weight: 900;
+            font-size: 15px;
             cursor: pointer;
         }
         .btn-go.done { background: #1f2937; color: var(--text-muted); }
 
         .input-group { margin-bottom: 12px; }
-        .input-label { display: block; font-size: 13px; color: var(--gold); margin-bottom: 6px; font-weight: 700; }
+        .input-label { display: block; font-size: 14px; color: var(--gold); margin-bottom: 6px; font-weight: 800; }
         .form-input, .form-select {
             width: 100%;
             background: var(--bg-dark);
-            border: 1px solid var(--border-green);
+            border: 1.5px solid var(--border-green);
             color: #fff;
             padding: 12px 14px;
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 16px;
+            font-weight: 700;
             outline: none;
         }
         .form-input:focus, .form-select:focus { border-color: var(--gold); }
@@ -244,8 +270,8 @@
             border: none;
             padding: 14px;
             border-radius: 12px;
-            font-size: 15px;
-            font-weight: 800;
+            font-size: 16px;
+            font-weight: 900;
             cursor: pointer;
             margin-top: 6px;
         }
@@ -257,8 +283,8 @@
             border: none;
             padding: 14px;
             border-radius: 12px;
-            font-size: 15px;
-            font-weight: 800;
+            font-size: 16px;
+            font-weight: 900;
             cursor: pointer;
             margin-top: 6px;
         }
@@ -272,20 +298,20 @@
             border: 1px solid var(--border-green);
             border-radius: 10px;
             margin-bottom: 8px;
-            font-size: 14px;
+            font-size: 15px;
         }
-        .badge-status { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+        .badge-status { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 900; }
         .status-pending { background: rgba(245, 158, 11, 0.2); color: var(--gold); }
         .status-approved { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
         .status-rejected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
 
         .admin-user-card {
             background: var(--bg-dark);
-            border: 1px solid var(--border-gold);
+            border: 1.5px solid var(--border-gold);
             border-radius: 10px;
             padding: 12px;
             margin-bottom: 8px;
-            font-size: 13px;
+            font-size: 14px;
         }
         .admin-user-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
 
@@ -295,7 +321,7 @@
             left: 0;
             right: 0;
             background: #0a120f;
-            border-top: 1px solid var(--border-gold);
+            border-top: 1.5px solid var(--border-gold);
             display: flex;
             justify-content: space-around;
             padding: 10px 0;
@@ -306,10 +332,10 @@
             flex-direction: column;
             align-items: center;
             gap: 4px;
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-muted);
             cursor: pointer;
-            font-weight: 800;
+            font-weight: 900;
         }
         .nav-item.active { color: var(--gold); }
 
@@ -342,8 +368,8 @@
             border-bottom: 1px solid var(--border-green);
             padding-bottom: 10px;
         }
-        .modal-title { font-size: 18px; font-weight: 800; color: var(--gold); }
-        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+        .modal-title { font-size: 19px; font-weight: 900; color: var(--gold); }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 26px; cursor: pointer; }
 
         .modal-preview-box {
             background: radial-gradient(circle, #182b23 0%, #0b1310 100%);
@@ -359,7 +385,7 @@
             justify-content: space-between;
             padding: 10px 0;
             border-bottom: 1px solid var(--border-green);
-            font-size: 14px;
+            font-size: 15px;
         }
 
         .tab-view { display: none; }
@@ -368,7 +394,6 @@
 </head>
 <body>
 
-    <!-- Top Bar -->
     <div class="top-bar">
         <div class="balance-group">
             <div class="balance-pill">
@@ -384,12 +409,14 @@
         </div>
         <div class="top-icons">
             <div class="icon-btn" onclick="dailyCheckIn()" title="Daily Reward">📅</div>
-            <div class="icon-btn" onclick="openAdminPanel()" title="Admin & Currency Menu">👑 Admin</div>
+            <div class="icon-btn" onclick="openAdminPanel()" title="Admin Panel">👑 Admin</div>
         </div>
     </div>
-
-    <!-- TAB 1: HOME (MINING + CONVERTER + FOLLOW TASK) -->
     <div id="tab-mine" class="tab-view active container">
+        <div class="vip-highlight-banner" onclick="switchTab('friends', document.querySelectorAll('.nav-item')[1])">
+            👑 INVITE 10 REFERRALS — VIP
+        </div>
+
         <div class="power-row">
             <div>Speed: <span class="power-val" id="powerRate">0.00772000</span> <span class="dyn-mine-unit" style="color:var(--emerald)">CPULSE</span>/s</div>
             <div class="ping-val" id="pingDisplay">28ms • LIVE</div>
@@ -405,10 +432,9 @@
 
         <div class="ticker-bar">
             <span>👑</span>
-            <span id="liveTicker"><strong>@NordicNode</strong> <span style="color:var(--gold); font-weight:800;">48.50</span> collected</span>
+            <span id="liveTicker"><strong>@NordicNode</strong> <span style="color:var(--gold); font-weight:900;">48.50</span> collected</span>
         </div>
 
-        <!-- Instant Converter Placed on Home Screen -->
         <div class="section-card gold-border">
             <div class="section-title">🔄 Instant Converter</div>
             <div class="section-sub">Swap mined <span class="dyn-mine-unit">CPULSE</span> to <span class="dyn-main-unit">TON</span> (Rate: <strong id="convRateDisplay" style="color:var(--gold)">100 = 1</strong>)</div>
@@ -416,23 +442,22 @@
                 <input type="number" id="convertInput" class="form-input" placeholder="Amount..." oninput="previewConvert()">
                 <button class="btn-gold" style="width:auto; margin:0; padding:12px 18px; white-space:nowrap;" onclick="executeConvert()">Convert</button>
             </div>
-            <div style="font-size:14px; color:var(--emerald); margin-top:8px; font-weight:800;">
+            <div style="font-size:15px; color:var(--emerald); margin-top:8px; font-weight:900;">
                 You Receive: <span id="convertOutput">0.0000</span> <span class="dyn-main-unit">TON</span>
             </div>
         </div>
 
-        <!-- 8-Rig Grid -->
         <div class="rig-grid" id="rigGrid"></div>
 
-        <!-- Follow Page Task -->
         <div class="section-card gold-border">
             <div class="section-title">📢 Official Page Task</div>
             <div id="followTaskContainer"></div>
         </div>
     </div>
 
-    <!-- TAB 2: TELEGRAM REFERRAL -->
     <div id="tab-friends" class="tab-view container">
+        <div class="vip-highlight-banner">👑 INVITE 10 REFERRALS — VIP</div>
+
         <div class="section-card gold-border">
             <div class="section-title">👥 Invite Friends</div>
             <div class="section-sub">
@@ -453,11 +478,11 @@
             </div>
             <div class="spec-row">
                 <span style="color:var(--text-muted)">Invited Friends</span>
-                <span style="color:var(--gold); font-weight:800;" id="refCountDisplay">0 Users</span>
+                <span style="color:var(--gold); font-weight:900;" id="refCountDisplay">0 Users</span>
             </div>
             <div class="spec-row">
                 <span style="color:var(--text-muted)">Referral Earnings</span>
-                <span style="color:var(--emerald); font-weight:800;" id="refEarnedDisplay">0.00 CPULSE</span>
+                <span style="color:var(--emerald); font-weight:900;" id="refEarnedDisplay">0.00 CPULSE</span>
             </div>
             <div class="spec-row" style="border:none;">
                 <span style="color:var(--text-muted)">Invited By</span>
@@ -465,8 +490,6 @@
             </div>
         </div>
     </div>
-
-    <!-- TAB 3: DEPOSIT (TON ONLY), WITHDRAW (USDT TRC20 / BTC / POLYGON) & HISTORY -->
     <div id="tab-wallet" class="tab-view container">
         <div class="section-card gold-border">
             <div class="section-title">📥 Deposit (TON Only)</div>
@@ -489,7 +512,9 @@
 
         <div class="section-card gold-border">
             <div class="section-title">📤 Withdraw Funds</div>
-            <div class="section-sub">Choose your payout method (USDT TRC20, Bitcoin, or Polygon):</div>
+            <div class="withdraw-warning-box">
+                ⚠️ WARNING: Withdrawals are disabled unless you have deposited TON balance and purchased at least one miner!
+            </div>
 
             <div class="input-group">
                 <label class="input-label">Select Payout Currency / Network</label>
@@ -518,23 +543,20 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="switchTab('mine', this)">
-            <span style="font-size:19px;">⛏️</span>
+            <span style="font-size:20px;">⛏️</span>
             <span>Mining</span>
         </div>
         <div class="nav-item" onclick="switchTab('friends', this)">
-            <span style="font-size:19px;">👥</span>
+            <span style="font-size:20px;">👥</span>
             <span>Friends</span>
         </div>
         <div class="nav-item" onclick="switchTab('wallet', this)">
-            <span style="font-size:19px;">💳</span>
+            <span style="font-size:20px;">💳</span>
             <span>Wallet</span>
         </div>
     </div>
-
-    <!-- Rig Modal -->
     <div class="modal-overlay" id="rigModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -544,21 +566,20 @@
             <div class="modal-preview-box" id="mRigPreview"></div>
             <div class="spec-row">
                 <span style="color:var(--text-muted)">Duration</span>
-                <span style="font-weight:700;">30 Days</span>
+                <span style="font-weight:800;">30 Days</span>
             </div>
             <div class="spec-row">
                 <span style="color:var(--text-muted)">Daily Yield</span>
-                <span style="color:var(--emerald); font-weight:800;" id="mRigDaily">0</span>
+                <span style="color:var(--emerald); font-weight:900;" id="mRigDaily">0</span>
             </div>
             <div class="spec-row" style="border:none;">
-                <span style="color:var(--text-muted)">Price</span>
-                <span style="color:var(--gold); font-weight:800;" id="mRigPrice">0</span>
+                <span style="color:var(--text-muted)">Price (Deposited TON Only)</span>
+                <span style="color:var(--gold); font-weight:900;" id="mRigPrice">0</span>
             </div>
             <button class="btn-gold" id="mRentBtn" onclick="confirmRentRig()">Rent Miner</button>
         </div>
     </div>
 
-    <!-- ADMIN & CURRENCY SETTINGS MODAL -->
     <div class="modal-overlay" id="adminModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -567,7 +588,7 @@
             </div>
 
             <div style="background:var(--card-inner); padding:12px; border-radius:12px; border:1px solid var(--border-green); margin-bottom:14px;">
-                <div style="font-size:15px; font-weight:800; color:var(--gold); margin-bottom:10px;">💱 Currency & Reward Settings</div>
+                <div style="font-size:16px; font-weight:900; color:var(--gold); margin-bottom:10px;">💱 Currency & Reward Settings</div>
                 
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
                     <div>
@@ -616,25 +637,24 @@
             </div>
 
             <div style="margin-bottom:14px;">
-                <div style="font-size:15px; font-weight:800; color:var(--emerald); margin-bottom:6px;">⏳ Pending Deposits & Withdrawals</div>
+                <div style="font-size:16px; font-weight:900; color:var(--emerald); margin-bottom:6px;">⏳ Pending Deposits & Withdrawals</div>
                 <div id="adminPendingTxList" style="max-height:180px; overflow-y:auto;"></div>
             </div>
 
             <div>
-                <div style="font-size:15px; font-weight:800; color:var(--gold); margin-bottom:6px;">👥 All Users, Wallets & Balances (<span id="admUserCount">0</span>)</div>
+                <div style="font-size:16px; font-weight:900; color:var(--gold); margin-bottom:6px;">👥 All Users, Wallets & Balances (<span id="admUserCount">0</span>)</div>
                 <div id="adminUsersList" style="max-height:220px; overflow-y:auto;"></div>
             </div>
         </div>
     </div>
     <script>
-        // Kesilmeye karsi parcali birlestirilmis tam baglantilar
         const DB_HOST = ['gamelevel-5ce18-default-rtdb', 'firebaseio.com'].join('.');
         const DB_ROOT = 'https:/' + '/' + DB_HOST + '/corepulse_lab';
         const BOT_NAME = 'corepulselab_bot';
         const TG_BASE = 'https:/' + '/' + 't.me';
 
-        let userId = localStorage.getItem("cp_uid_v2") || "";
-        let username = localStorage.getItem("cp_uname_v2") || "";
+        let userId = localStorage.getItem("cp_uid_v3") || "";
+        let username = localStorage.getItem("cp_uname_v3") || "";
         let startParam = new URLSearchParams(window.location.search).get("startapp") || new URLSearchParams(window.location.search).get("ref") || "";
 
         function detectTelegramUser() {
@@ -649,8 +669,8 @@
                     if (webApp.initDataUnsafe.user && webApp.initDataUnsafe.user.id) {
                         userId = String(webApp.initDataUnsafe.user.id);
                         username = webApp.initDataUnsafe.user.username || webApp.initDataUnsafe.user.first_name || ("User_" + userId);
-                        localStorage.setItem("cp_uid_v2", userId);
-                        localStorage.setItem("cp_uname_v2", username);
+                        localStorage.setItem("cp_uid_v3", userId);
+                        localStorage.setItem("cp_uname_v3", username);
                         return true;
                     }
                 }
@@ -675,7 +695,6 @@
             followUrl: TG_BASE + "/" + BOT_NAME
         };
 
-        // 10x Artirilmis Kar Hizlari
         const RIGS = [
             { id: 0, name: "CorePulse Starter S1", price: 5, baseDaily: 667.008 },
             { id: 1, name: "CorePulse Dual-Fan S2", price: 10, baseDaily: 1555.20 },
@@ -693,6 +712,8 @@
             walletAddress: "",
             mineBalance: 0.000,
             mainBalance: 0.00,
+            depositedBalance: 0.00,
+            hasDeposited: false,
             mined: 0.00000000,
             ownedRigs: [],
             followClaimed: false,
@@ -741,7 +762,7 @@
         }
 
         function getRatePerSec() {
-            let daily = 667.008; // 10x Hizli Baslangic Kazimi
+            let daily = 667.008;
             userState.ownedRigs.forEach(id => {
                 const r = RIGS.find(x => x.id === id);
                 if (r) daily += r.baseDaily;
@@ -765,6 +786,7 @@
                     userState.id = userId;
                     userState.username = username;
                     if (!Array.isArray(userState.ownedRigs)) userState.ownedRigs = [];
+                    if (typeof userState.depositedBalance !== "number") userState.depositedBalance = 0;
                 } else {
                     isNewUser = true;
                 }
@@ -814,7 +836,6 @@
                 });
             } catch (e) {}
         }
-
         function renderAll() {
             document.querySelectorAll(".dyn-mine-unit").forEach(el => el.innerText = sysConfig.mineUnit);
             document.querySelectorAll(".dyn-main-unit").forEach(el => el.innerText = sysConfig.mainUnit);
@@ -825,7 +846,6 @@
             document.getElementById("liveCounter").innerText = userState.mined.toFixed(8);
             document.getElementById("convRateDisplay").innerText = sysConfig.convertRate + " " + sysConfig.mineUnit + " = 1 " + sysConfig.mainUnit;
 
-            // Gercek Telegram Referans Linki
             const refUrl = TG_BASE + '/' + BOT_NAME + '?startapp=' + userId;
             document.getElementById("refLinkInput").value = refUrl;
             document.getElementById("refRewardText").innerText = sysConfig.refReward + " " + sysConfig.mineUnit;
@@ -911,7 +931,7 @@
             previewConvert();
             renderAll();
             saveUser();
-            alert("Converted: +" + gained.toFixed(4) + " " + sysConfig.mainUnit + " added!");
+            alert("Converted: +" + gained.toFixed(4) + " " + sysConfig.mainUnit + " added! (Note: Miner purchases require deposited TON)");
         }
 
         function copyAdminWallet() {
@@ -953,6 +973,14 @@
         }
 
         async function submitWithdraw() {
+            const hasDeposited = (userState.hasDeposited === true || (userState.depositedBalance || 0) > 0 || userState.ownedRigs.length > 0);
+            const hasBoughtMiner = (Array.isArray(userState.ownedRigs) && userState.ownedRigs.length > 0);
+
+            if (!hasDeposited || !hasBoughtMiner) {
+                alert("Withdrawal blocked: You must deposit TON balance and purchase at least one miner before requesting a withdrawal!");
+                return;
+            }
+
             const network = document.getElementById("wdNetworkSelect").value;
             const wallet = document.getElementById("wdWalletInput").value.trim();
             const amt = parseFloat(document.getElementById("wdAmountInput").value);
@@ -998,12 +1026,12 @@
                 const data = await res.json();
                 container.innerHTML = "";
                 if (!data) {
-                    container.innerHTML = "<div style='font-size:13px; color:var(--text-muted);'>No records yet.</div>";
+                    container.innerHTML = "<div style='font-size:14px; color:var(--text-muted);'>No records yet.</div>";
                     return;
                 }
                 const entries = Object.entries(data).filter(([k, v]) => String(v.userId) === String(userId)).reverse();
                 if (entries.length === 0) {
-                    container.innerHTML = "<div style='font-size:13px; color:var(--text-muted);'>No records yet.</div>";
+                    container.innerHTML = "<div style='font-size:14px; color:var(--text-muted);'>No records yet.</div>";
                     return;
                 }
                 entries.forEach(([key, tx]) => {
@@ -1013,7 +1041,7 @@
                         <div class="tx-item">
                             <div>
                                 <div style="font-weight:800; color:#fff;">${label}: ${tx.amount} ${tx.unit}</div>
-                                <div style="font-size:11px; color:var(--text-muted);">${tx.date}</div>
+                                <div style="font-size:12px; color:var(--text-muted);">${tx.date}</div>
                             </div>
                             <span class="badge-status ${cls}">${tx.status}</span>
                         </div>`;
@@ -1029,7 +1057,7 @@
             document.getElementById("mRigName").innerText = rig.name;
             document.getElementById("mRigPreview").innerHTML = getRealisticRigArt(id, 88);
             document.getElementById("mRigDaily").innerText = daily.toFixed(2) + " " + sysConfig.mineUnit;
-            document.getElementById("mRigPrice").innerText = rig.price + " " + sysConfig.mainUnit;
+            document.getElementById("mRigPrice").innerText = rig.price + " TON (Deposited)";
             document.getElementById("mRentBtn").innerText = userState.ownedRigs.includes(id) ? "Active Miner" : "Rent Miner";
             document.getElementById("rigModal").style.display = "flex";
         }
@@ -1037,14 +1065,16 @@
         function confirmRentRig() {
             if (userState.ownedRigs.includes(selectedRigId)) return;
             const rig = RIGS.find(r => r.id === selectedRigId);
-            if (userState.mainBalance >= rig.price) {
+            const depBal = parseFloat(userState.depositedBalance) || 0;
+            if (depBal >= rig.price && userState.mainBalance >= rig.price) {
+                userState.depositedBalance = depBal - rig.price;
                 userState.mainBalance -= rig.price;
                 userState.ownedRigs.push(selectedRigId);
                 closeModal("rigModal");
                 renderAll();
                 saveUser();
             } else {
-                alert("Insufficient " + sysConfig.mainUnit + " balance!");
+                alert("Insufficient Deposited TON balance! Converted balance cannot be used to buy miners. Please deposit TON first.");
             }
         }
 
@@ -1071,7 +1101,6 @@
             window.open(shareUrl, "_blank");
         }
 
-        // ADMIN & CURRENCY PANEL
         async function openAdminPanel() {
             const isOwner = (username.toLowerCase() === "tuncay3615" || userId === "3615001");
             if (!isOwner) {
@@ -1150,7 +1179,7 @@
                             txEl.innerHTML += `
                                 <div class="admin-user-card" style="border-color:var(--emerald);">
                                     <div><strong>@${tx.username}</strong> — ${label}: <strong>${tx.amount} ${tx.unit}</strong></div>
-                                    <div style="font-size:11px; color:var(--text-muted); margin:4px 0; word-break:break-all;">Wallet: ${tx.wallet}</div>
+                                    <div style="font-size:12px; color:var(--text-muted); margin:4px 0; word-break:break-all;">Wallet: ${tx.wallet}</div>
                                     <div style="display:flex; gap:8px; margin-top:6px;">
                                         <button class="btn-go" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Approved')">Approve</button>
                                         <button class="btn-go" style="background:#991b1b;" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Rejected')">Reject</button>
@@ -1159,7 +1188,7 @@
                         }
                     });
                 }
-                if (!txEl.innerHTML) txEl.innerHTML = "<div style='font-size:13px; color:var(--text-muted);'>No pending requests.</div>";
+                if (!txEl.innerHTML) txEl.innerHTML = "<div style='font-size:14px; color:var(--text-muted);'>No pending requests.</div>";
             } catch (e) {}
         }
 
@@ -1170,15 +1199,27 @@
                 body: JSON.stringify({ status: newStatus })
             });
 
-            if ((type === "deposit" && newStatus === "Approved") || (type === "withdraw" && newStatus === "Rejected")) {
+            if (type === "deposit" && newStatus === "Approved") {
                 const uRes = await fetch(DB_ROOT + '/users/' + targetUid + '.json');
                 const uData = await uRes.json();
                 if (uData) {
-                    const newBal = (uData.mainBalance || 0) + amount;
+                    const newMain = (uData.mainBalance || 0) + amount;
+                    const newDep = (uData.depositedBalance || 0) + amount;
                     await fetch(DB_ROOT + '/users/' + targetUid + '.json', {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ mainBalance: newBal })
+                        body: JSON.stringify({ mainBalance: newMain, depositedBalance: newDep, hasDeposited: true })
+                    });
+                }
+            } else if (type === "withdraw" && newStatus === "Rejected") {
+                const uRes = await fetch(DB_ROOT + '/users/' + targetUid + '.json');
+                const uData = await uRes.json();
+                if (uData) {
+                    const refundedMain = (uData.mainBalance || 0) + amount;
+                    await fetch(DB_ROOT + '/users/' + targetUid + '.json', {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ mainBalance: refundedMain })
                     });
                 }
             }
@@ -1196,7 +1237,6 @@
             if (name === "wallet") loadUserTransactions();
         }
 
-        // Telegram SDK gecikmeli yuklenirse gercek ID'yi yakala
         window.addEventListener("load", () => {
             setTimeout(() => {
                 if (detectTelegramUser()) {
