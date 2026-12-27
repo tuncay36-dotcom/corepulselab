@@ -1,287 +1,868 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CorePulse — Testnet Mining Simulation</title>
+    <title>CorePulse Lab — Testnet Mining</title>
     <script src="https://telegram.org"></script>
     <style>
         :root {
-            --bg-gradient: radial-gradient(circle at top right, #1e1b4b, #090d16 70%);
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --primary: #00f2fe;
-            --secondary: #4facfe;
-            --accent-glow: rgba(0, 242, 254, 0.35);
-            --success: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg-dark: #0b0f0e;
+            --card-bg: #131a18;
+            --card-inner: #19221f;
+            --border: #23302c;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --emerald-glow: rgba(16, 185, 129, 0.25);
+            --gold: #f59e0b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 
         body {
-            background: var(--bg-gradient);
+            background-color: var(--bg-dark);
             color: var(--text-main);
             min-height: 100vh;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
+            padding-bottom: 85px;
         }
 
-        .header {
+        /* Üst Bar */
+        .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 4px 2px;
+            padding: 12px 14px;
+            background: #0e1412;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
-        .brand {
+        .balance-pill {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            background: linear-gradient(90deg, #00f2fe, #4facfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .core-orb {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #00f2fe 20%, #0284c7 80%);
-            box-shadow: 0 0 15px var(--accent-glow);
-            animation: pulseCore 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseCore {
-            0%, 100% { transform: scale(0.95); box-shadow: 0 0 10px var(--accent-glow); }
-            50% { transform: scale(1.08); box-shadow: 0 0 22px var(--primary); }
-        }
-
-        .testnet-badge {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
+            gap: 8px;
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 10px;
             font-weight: 700;
+            font-size: 14px;
         }
 
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
-
-        .counter {
-            font-family: "Courier New", Courier, monospace;
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--primary);
-            text-shadow: 0 0 18px var(--accent-glow);
-            word-break: break-all;
-            margin-bottom: 4px;
-        }
-
-        .unit-tag { font-size: 13px; color: var(--secondary); font-weight: 700; }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .stat-box {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 12px;
-            border-radius: 14px;
-        }
-
-        .stat-val { font-size: 15px; font-weight: 700; margin-top: 4px; color: #fff; font-family: monospace; }
-
-        .btn {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 14px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.15s, opacity 0.15s;
-            margin-top: 14px;
-        }
-
-        .btn:active { transform: scale(0.98); }
-
-        .btn-claim {
-            background: linear-gradient(90deg, #0284c7, #00f2fe);
-            color: #090d16;
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-
-        .btn-upgrade {
-            background: linear-gradient(90deg, #6366f1, #a855f7);
-            color: #fff;
-        }
-
-        .btn-reset {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: var(--text-muted);
+        .coin-badge {
+            width: 20px;
+            height: 20px;
+            background: var(--emerald);
+            color: #051b14;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
             font-size: 12px;
-            padding: 10px;
-            margin-top: 10px;
         }
 
-        .status-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background: var(--success);
+        .top-icons { display: flex; gap: 8px; }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--emerald);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .icon-btn.gold { color: var(--gold); }
+
+        .container { padding: 12px 14px; }
+
+        /* Güç & Ping Satırı */
+        .power-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 8px;
+            padding: 0 2px;
+        }
+
+        .power-val { color: var(--emerald); font-weight: 700; font-family: monospace; }
+        .ping-val { color: var(--emerald); font-weight: 600; font-size: 11px; }
+
+        /* Ana Sayaç Kutusu */
+        .miner-box {
+            background: linear-gradient(180deg, #16211e 0%, #111816 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .counter-wrap { display: flex; align-items: baseline; gap: 6px; }
+        .live-counter {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--emerald);
+            letter-spacing: -0.5px;
+        }
+        .unit-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+        .btn-collect {
+            background: var(--emerald-dark);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 14px var(--emerald-glow);
+        }
+        .btn-collect:active { transform: scale(0.96); }
+
+        /* Canlı Bildirim Şeridi */
+        .ticker-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin: 10px 0 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ticker-bar strong { color: #fff; }
+        .ticker-amount { color: var(--emerald); font-weight: 700; }
+
+        /* 8'li Cihaz (Rig) Izgarası */
+        .rig-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .rig-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+        .rig-card.owned { border-color: var(--emerald); background: rgba(16, 185, 129, 0.08); }
+        .rig-card:active { transform: scale(0.96); }
+
+        .rig-visual {
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+
+        .rig-count { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+        .rig-card.owned .rig-count { color: var(--emerald); }
+
+        .rig-price {
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        /* Bölüm Kartları (Görevler & Davet) */
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .section-title { font-size: 16px; font-weight: 700; color: #fff; }
+        .section-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid var(--border);
+        }
+        .task-left { display: flex; align-items: center; gap: 10px; }
+        .task-icon {
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            margin-right: 6px;
-            box-shadow: 0 0 8px var(--success);
-            animation: blink 1.2s infinite;
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
         }
+        .task-name { font-size: 13px; font-weight: 600; color: #fff; }
+        .task-reward { font-size: 12px; color: var(--emerald); font-weight: 700; margin-top: 2px; }
 
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .btn-go {
+            background: var(--emerald-dark);
+            color: #fff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-go.done { background: #1f2937; color: var(--text-muted); cursor: default; }
 
-        .disclaimer {
+        /* Davet Kutusu */
+        .ref-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .ref-link-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 82%; color: #e5e7eb; }
+        .btn-copy { background: none; border: none; color: var(--emerald); font-size: 16px; cursor: pointer; }
+
+        /* Alt Navigasyon */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0e1412;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 60;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
             font-size: 11px;
             color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .nav-item.active { color: var(--emerald); }
+
+        /* Modal (Cihaz Kiralama & Cüzdan & Admin) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+        .modal-box {
+            background: #131a18;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 360px;
+            padding: 18px;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .modal-title { font-size: 16px; font-weight: 700; color: #fff; }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
+
+        .modal-preview {
+            background: var(--card-inner);
+            border-radius: 12px;
+            padding: 18px;
             text-align: center;
-            line-height: 1.4;
-            margin-top: auto;
-            padding-top: 8px;
+            margin-bottom: 14px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .spec-label { color: var(--text-muted); }
+        .spec-val { font-weight: 700; color: var(--emerald); }
+        .spec-val.white { color: #fff; }
+
+        .btn-full {
+            width: 100%;
+            background: var(--emerald-dark);
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 14px;
+            cursor: pointer;
+        }
+
+        .admin-input {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .tab-view { display: none; }
+        .tab-view.active { display: block; }
+
+        .sandbox-footer {
+            text-align: center;
+            font-size: 10px;
+            color: #6b7280;
+            padding: 8px 14px 16px;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <div class="brand">
-            <div class="core-orb"></div>
-            <span>CorePulse</span>
+    <!-- Üst Bilgi Çubuğu -->
+    <div class="top-bar">
+        <div class="balance-pill">
+            <div class="coin-badge">C</div>
+            <span id="topBalance">0.000</span>
+            <span style="color:var(--text-muted); font-size:12px;">CPULSE</span>
         </div>
-        <div class="testnet-badge">TESTNET SANDBOX</div>
+        <div class="top-icons">
+            <div class="icon-btn gold" onclick="dailyCheckIn()" title="Günlük Test Ödülü">📅</div>
+            <div class="icon-btn" onclick="openSettingsOrAdmin()" title="Ayarlar / Admin">⚙️</div>
+            <div class="icon-btn gold" onclick="openWalletModal()" title="Test Cüzdanı">💳</div>
+        </div>
     </div>
 
-    <div class="card">
-        <div class="label"><span class="status-dot"></span>Active Core Output</div>
-        <div class="counter" id="minedDisplay">0.0000000010</div>
-        <div class="unit-tag">CPULSE (Virtual Test Unit)</div>
-        
-        <div class="stats-grid">
-            <div class="stat-box">
-                <div class="label">Test Balance</div>
-                <div class="stat-val" id="balanceDisplay">0.005000</div>
-            </div>
-            <div class="stat-box">
-                <div class="label">Pulse Rate / Sec</div>
-                <div class="stat-val" id="rateDisplay">0.00000100</div>
-            </div>
+    <!-- SEKME 1: ANA KAZIM EKRANI -->
+    <div id="tab-mine" class="tab-view active container">
+        <div class="power-row">
+            <div>Toplam Güç: <span class="power-val" id="powerRate">0.00077200 CPULSE/s</span></div>
+            <div class="ping-val" id="pingDisplay">42ms</div>
         </div>
 
-        <button class="btn btn-claim" onclick="claimMined()">Collect CPULSE to Test Balance</button>
+        <div class="miner-box">
+            <div class="counter-wrap">
+                <span class="live-counter" id="liveCounter">0.00000000</span>
+                <span class="unit-label">CPULSE</span>
+            </div>
+            <button class="btn-collect" onclick="collectMined()">Topla</button>
+        </div>
+
+        <div class="ticker-bar">
+            <span>⚡</span>
+            <span id="liveTicker"><strong>@TestNode_EE</strong> <span class="ticker-amount">12.40 CPULSE</span> simülasyon tamamladı</span>
+        </div>
+
+        <!-- 8'li Cihaz (Rig) Izgarası -->
+        <div class="rig-grid" id="rigGrid"></div>
+
+        <!-- Günlük Görevler Kartı -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Günlük görevler</div>
+                <div class="icon-btn" style="width:28px; height:28px; font-size:13px;" onclick="syncFirebase()">🔄</div>
+            </div>
+            <div class="section-sub">Daha fazla test CPULSE kazanmak için görevleri tamamlayın</div>
+            <div id="dailyTasksList"></div>
+        </div>
     </div>
 
-    <div class="card">
-        <div class="label">Core Frequency Upgrade (Level <span id="levelDisplay">1</span>)</div>
-        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.4;">
-            Use simulated CPULSE balance to double your virtual pulse generation speed.
-        </p>
-        <button class="btn btn-upgrade" id="upgradeBtn" onclick="upgradeRig()">
-            Upgrade Core 2x (Cost: 0.0050 CPULSE)
-        </button>
-        <button class="btn btn-reset" onclick="resetSimulation()">Reset Testnet Data</button>
+    <!-- SEKME 2: TÜM GÖREVLER -->
+    <div id="tab-tasks" class="tab-view container">
+        <div class="section-card">
+            <div class="section-title" style="margin-bottom:4px;">Ekosistem & Test Görevleri</div>
+            <div class="section-sub">CorePulse Testnet ağını test ederek ekstra sanal puan kazanın.</div>
+            <div id="allTasksList"></div>
+        </div>
     </div>
 
-    <div class="disclaimer">
-        CorePulse Testnet is an experimental software simulation. Virtual CPULSE units carry zero monetary value and cannot be traded or withdrawn.
+    <!-- SEKME 3: DAVET & ORTAKLIK -->
+    <div id="tab-friends" class="tab-view container">
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Arkadaşları davet et</div>
+                <span style="color:var(--emerald); font-size:18px;">👥</span>
+            </div>
+            <div class="section-sub">
+                Geçerli test daveti ödülü <strong>5 CPULSE</strong>, VIP ödül <strong>10 CPULSE</strong>, ayrıca arkadaşlarınızın simülasyon kazançları üzerinden <strong>%10 bonus</strong> kazanın!
+            </div>
+
+            <div class="ref-box">
+                <span class="ref-link-text" id="refLinkText">https://t.me</span>
+                <button class="btn-copy" onclick="copyRefLink()">📋</button>
+            </div>
+        </div>
+
+        <div class="section-card" style="text-align:center;">
+            <div class="section-title" style="margin-bottom:6px;">🤝 Ortaklık Simülasyonu</div>
+            <div class="section-sub">Seviye 1: %5 | Seviye 2: %3 | Seviye 3: %2 test bonusu. 500 CPULSE test hedefine ulaştığınızda simülasyon raporu oluşturabilirsiniz.</div>
+            <div style="font-size:28px; font-weight:800; color:var(--emerald); margin:10px 0;" id="refBonusDisplay">0.00 CPULSE</div>
+            <button class="btn-full" onclick="openWalletModal()">Test Bakiyesini Görüntüle</button>
+        </div>
+    </div>
+
+    <div class="sandbox-footer">
+        CorePulse Lab Testnet Sandbox — Deneysel yazılım simülasyonudur. Gerçek para veya kripto varlık değeri taşımaz.
+    </div>
+
+    <!-- Alt Navigasyon Menüsü -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('mine', this)">
+            <span style="font-size:18px;">⛏️</span>
+            <span>Madencilik</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('tasks', this)">
+            <span style="font-size:18px;">📋</span>
+            <span>Görevler</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('friends', this)">
+            <span style="font-size:18px;">👥</span>
+            <span>Davet Et</span>
+        </div>
+    </div>
+
+    <!-- Cihaz Detay Modalı (Görsel 5, 6, 7 Referansı) -->
+    <div class="modal-overlay" id="rigModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title" id="mRigName">CorePulse Starter</div>
+                <button class="modal-close" onclick="closeModal('rigModal')">✕</button>
+            </div>
+            <div class="modal-preview" id="mRigSvg"></div>
+            <div class="spec-row">
+                <span class="spec-label">Kiralama süresi</span>
+                <span class="spec-val white">30 gün (Test)</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Günlük getiri</span>
+                <span class="spec-val" id="mRigDaily">66.7008 CPULSE</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Toplam getiri</span>
+                <span class="spec-val" id="mRigTotal">2,001.024 CPULSE</span>
+            </div>
+            <div class="spec-row" style="border:none;">
+                <span class="spec-label">Test Maliyeti</span>
+                <span class="spec-val white" id="mRigPrice">5 TEST_TON</span>
+            </div>
+            <button class="btn-full" id="mRentBtn" onclick="confirmRentRig()">Sanal Kiralama Başlat</button>
+        </div>
+    </div>
+
+    <!-- Test Cüzdanı Modalı -->
+    <div class="modal-overlay" id="walletModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Testnet Cüzdanı</div>
+                <button class="modal-close" onclick="closeModal('walletModal')">✕</button>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Kullanıcı</span>
+                <span class="spec-val white" id="wUsername">@Misafir</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">CPULSE Bakiyesi</span>
+                <span class="spec-val" id="wCpulse">0.000 CPULSE</span>
+            </div>
+            <div class="spec-row" style="border:none;">
+                <span class="spec-label">Test Cihaz Kredisi</span>
+                <span class="spec-val white" id="wTestTon">25 TEST_TON</span>
+            </div>
+            <button class="btn-full" style="background:#1f2937;" onclick="claimFaucet()">+20 Ücretsiz TEST_TON Faucet Al</button>
+        </div>
+    </div>
+
+    <!-- Admin Paneli Modalı (@Tuncay3615 Özel) -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-box" style="border-color: var(--gold);">
+            <div class="modal-header">
+                <div class="modal-title" style="color:var(--gold);">👑 Admin Panel (@Tuncay3615)</div>
+                <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Firebase Bağlantısı</span>
+                <span class="spec-val" id="fbStatus">Bağlanıyor...</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Toplam Kayıtlı Test Kullanıcısı</span>
+                <span class="spec-val white" id="adminTotalUsers">1</span>
+            </div>
+            <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Hızlı Test Bakiyesi Tanımla (Kendi Hesabınız):</div>
+            <input type="number" id="adminAddTon" class="admin-input" placeholder="Eklenecek TEST_TON miktarı (Örn: 500)">
+            <button class="btn-full" style="background:var(--gold); color:#000;" onclick="adminBoostSelf()">Bakiyeye TEST_TON Ekle</button>
+            <button class="btn-full" style="background:#7f1d1d; margin-top:8px;" onclick="resetCurrentUser()">Mevcut Kullanıcı Verisini Sıfırla</button>
+        </div>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        let state = JSON.parse(localStorage.getItem('corepulse_testnet_v1')) || {
-            balance: 0.0050,
-            mined: 0.000000001,
-            ratePerSec: 0.000001,
-            upgradeCost: 0.0050,
-            level: 1,
+        // Firebase Realtime Database URL (Sizin veritabanınız)
+        const DB_URL = "https://firebaseio.com";
+
+        // Telegram Kullanıcı Bilgisi
+        const tgUser = tg.initDataUnsafe?.user || { id: "demo_user_3615", username: "Tuncay3615", first_name: "Tuncay" };
+        const userId = String(tgUser.id);
+        const username = tgUser.username || tgUser.first_name || "Kullanici";
+        const isAdmin = (username.toLowerCase() === "tuncay3615");
+
+        // 8 Kademeli Sanal Madencilik Cihazları (Görsellerdeki birebir oranlar)
+        const RIGS = [
+            { id: 0, name: "CorePulse Starter", price: 5, daily: 66.7008, color: "#10b981" },
+            { id: 1, name: "CorePulse Basic", price: 10, daily: 155.52, color: "#34d399" },
+            { id: 2, name: "CorePulse Pro", price: 20, daily: 345.60, color: "#059669" },
+            { id: 3, name: "CorePulse Cluster", price: 35, daily: 665.28, color: "#fbbf24" },
+            { id: 4, name: "CorePulse Rack V2", price: 60, daily: 1244.16, color: "#f59e0b" },
+            { id: 5, name: "CorePulse Matrix", price: 100, daily: 2246.40, color: "#38bdf8" },
+            { id: 6, name: "CorePulse Tower", price: 150, daily: 3628.80, color: "#818cf8" },
+            { id: 7, name: "CorePulse Ultimate", price: 200, daily: 5443.20, color: "#c084fc" }
+        ];
+
+        const TASKS = [
+            { id: "t1", title: "CorePulse Duyuru Kanalı", reward: 5, icon: "📢", daily: true },
+            { id: "t2", title: "Estonia Tech Sandbox İncele", reward: 5, icon: "🇪🇪", daily: true },
+            { id: "t3", title: "Hikayede Paylaş (Simülasyon)", reward: 5, icon: "📲", daily: true },
+            { id: "t4", title: "3 Arkadaş Davet Et (0/3)", reward: 5, icon: "✉️", daily: false },
+            { id: "t5", title: "5 Arkadaş Davet Et (0/5)", reward: 10, icon: "🔑", daily: false },
+            { id: "t6", title: "10 Arkadaş Davet Et (0/10)", reward: 25, icon: "🏛️", daily: false },
+            { id: "t7", title: "Testnet Node Doğrulaması", reward: 2, icon: "💠", daily: false },
+            { id: "t8", title: "Günlük Check & Earn", reward: 2, icon: "✅", daily: false }
+        ];
+
+        let userState = {
+            username: username,
+            cpulse: 5.212,
+            testTon: 25,
+            mined: 0.00000000,
+            ownedRigs: [],
+            completedTasks: [],
+            lastDaily: "",
             lastTick: Date.now()
         };
 
-        const now = Date.now();
-        const offlineSeconds = (now - state.lastTick) / 1000;
-        if (offlineSeconds > 0) {
-            state.mined += offlineSeconds * state.ratePerSec;
-            state.lastTick = now;
+        let selectedRigId = 0;
+
+        // Cihaz için Özel SVG İkon Üretici
+        function getRigIconSvg(tier, size = 38) {
+            const bars = Math.min(tier + 1, 4);
+            let fans = "";
+            for (let i = 0; i < bars; i++) {
+                fans += `<circle cx="${12 + i * 11}" cy="24" r="4" fill="#10b981" opacity="0.85"/>`;
+            }
+            return `
+            <svg width="${size}" height="${size}" viewBox="0 0 56 48" fill="none">
+                <rect x="6" y="10" width="44" height="28" rx="5" fill="#1f2927" stroke="#f59e0b" stroke-width="1.5"/>
+                <rect x="9" y="14" width="38" height="20" rx="3" fill="#0d1311"/>
+                ${fans}
+                <line x1="10" y1="7" x2="46" y2="7" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+            </svg>`;
         }
 
-        function updateUI() {
-            document.getElementById('minedDisplay').innerText = state.mined.toFixed(10);
-            document.getElementById('balanceDisplay').innerText = state.balance.toFixed(6);
-            document.getElementById('rateDisplay').innerText = state.ratePerSec.toFixed(8);
-            document.getElementById('levelDisplay').innerText = state.level;
-            document.getElementById('upgradeBtn').innerText = `Upgrade Core 2x (Cost: ${state.upgradeCost.toFixed(4)} CPULSE)`;
+        function getRatePerSec() {
+            let dailyTotal = 66.7008; // Başlangıç temel test hızı (0.00077200/s)
+            userState.ownedRigs.forEach(id => {
+                const r = RIGS.find(x => x.id === id);
+                if (r) dailyTotal += r.daily;
+            });
+            return dailyTotal / 86400;
         }
 
-        function saveState() {
-            state.lastTick = Date.now();
-            localStorage.setItem('corepulse_testnet_v1', JSON.stringify(state));
+        // Firebase Senkronizasyonu
+        async function loadFromFirebase() {
+            try {
+                const res = await fetch(`${DB_URL}/users/${userId}.json`);
+                const data = await res.json();
+                if (data) {
+                    userState = { ...userState, ...data };
+                    if (!Array.isArray(userState.ownedRigs)) userState.ownedRigs = [];
+                    if (!Array.isArray(userState.completedTasks)) userState.completedTasks = [];
+                } else {
+                    await saveToFirebase();
+                }
+                document.getElementById("fbStatus").innerText = "Aktif (Senkronize)";
+            } catch (e) {
+                document.getElementById("fbStatus").innerText = "Yerel Mod";
+            }
+
+            // Çevrimdışı geçen süreyi ekle
+            const elapsed = (Date.now() - userState.lastTick) / 1000;
+            if (elapsed > 0) {
+                userState.mined += elapsed * getRatePerSec();
+                userState.lastTick = Date.now();
+            }
+            renderAll();
         }
 
+        async function saveToFirebase() {
+            userState.lastTick = Date.now();
+            try {
+                await fetch(`${DB_URL}/users/${userId}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(userState)
+                });
+            } catch (e) {}
+        }
+
+        async function syncFirebase() {
+            await saveToFirebase();
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+        }
+
+        function renderAll() {
+            document.getElementById("topBalance").innerText = userState.cpulse.toFixed(3);
+            document.getElementById("powerRate").innerText = getRatePerSec().toFixed(8) + " CPULSE/s";
+            document.getElementById("liveCounter").innerText = userState.mined.toFixed(8);
+            document.getElementById("refLinkText").innerText = `https://t.me{userId}`;
+
+            // 8'li Rig Izgarası
+            const grid = document.getElementById("rigGrid");
+            grid.innerHTML = "";
+            RIGS.forEach(rig => {
+                const isOwned = userState.ownedRigs.includes(rig.id);
+                const card = document.createElement("div");
+                card.className = `rig-card ${isOwned ? "owned" : ""}`;
+                card.onclick = () => openRigModal(rig.id);
+                card.innerHTML = `
+                    <div class="rig-visual">${getRigIconSvg(rig.id, 42)}</div>
+                    <div class="rig-count">${isOwned ? "1 / 1" : "0 / 1"}</div>
+                    <div class="rig-price">${rig.price}<br>TEST_TON</div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Görevler
+            renderTasks("dailyTasksList", TASKS.filter(t => t.daily));
+            renderTasks("allTasksList", TASKS);
+        }
+
+        function renderTasks(containerId, list) {
+            const el = document.getElementById(containerId);
+            el.innerHTML = "";
+            list.forEach(task => {
+                const done = userState.completedTasks.includes(task.id);
+                el.innerHTML += `
+                    <div class="task-item">
+                        <div class="task-left">
+                            <div class="task-icon">${task.icon}</div>
+                            <div>
+                                <div class="task-name">${task.title}</div>
+                                <div class="task-reward">+${task.reward} CPULSE</div>
+                            </div>
+                        </div>
+                        <button class="btn-go ${done ? "done" : ""}" onclick="completeTask('${task.id}', ${task.reward})">
+                            ${done ? "Alındı" : "Go"}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        // Canlı Sayaç Döngüsü
         setInterval(() => {
-            state.mined += state.ratePerSec * 0.1;
-            updateUI();
+            userState.mined += getRatePerSec() * 0.1;
+            document.getElementById("liveCounter").innerText = userState.mined.toFixed(8);
         }, 100);
 
-        setInterval(saveState, 3000);
+        setInterval(saveToFirebase, 10000);
 
-        function claimMined() {
-            if (state.mined <= 0) return;
-            state.balance += state.mined;
-            state.mined = 0.000000001;
-            saveState();
-            updateUI();
-            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        function collectMined() {
+            if (userState.mined <= 0) return;
+            userState.cpulse += userState.mined;
+            userState.mined = 0;
+            renderAll();
+            saveToFirebase();
+            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
         }
 
-        function upgradeRig() {
-            if (state.balance >= state.upgradeCost) {
-                state.balance -= state.upgradeCost;
-                state.ratePerSec *= 2;
-                state.upgradeCost *= 2.5;
-                state.level += 1;
-                saveState();
-                updateUI();
-                if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+        function openRigModal(id) {
+            selectedRigId = id;
+            const rig = RIGS.find(r => r.id === id);
+            const isOwned = userState.ownedRigs.includes(id);
+            document.getElementById("mRigName").innerText = rig.name;
+            document.getElementById("mRigSvg").innerHTML = getRigIconSvg(id, 72);
+            document.getElementById("mRigDaily").innerText = `${rig.daily.toFixed(4)} CPULSE`;
+            document.getElementById("mRigTotal").innerText = `${(rig.daily * 30).toLocaleString()} CPULSE`;
+            document.getElementById("mRigPrice").innerText = `${rig.price} TEST_TON`;
+
+            const btn = document.getElementById("mRentBtn");
+            if (isOwned) {
+                btn.innerText = "Aktif (Simülasyonda Çalışıyor)";
+                btn.style.background = "#1f2937";
             } else {
-                alert('Insufficient virtual CPULSE balance. Collect your active output first.');
+                btn.innerText = "Sanal Kiralama Başlat";
+                btn.style.background = "var(--emerald-dark)";
+            }
+            document.getElementById("rigModal").style.display = "flex";
+        }
+
+        function confirmRentRig() {
+            if (userState.ownedRigs.includes(selectedRigId)) return;
+            const rig = RIGS.find(r => r.id === selectedRigId);
+            if (userState.testTon >= rig.price) {
+                userState.testTon -= rig.price;
+                userState.ownedRigs.push(selectedRigId);
+                closeModal("rigModal");
+                renderAll();
+                saveToFirebase();
+                if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+            } else {
+                alert(`Yetersiz TEST_TON! Mevcut: ${userState.testTon} TEST_TON. Sağ üstteki cüzdan ikonundan ücretsiz test kredisi alabilirsiniz.`);
             }
         }
 
-        function resetSimulation() {
-            localStorage.removeItem('corepulse_testnet_v1');
-            location.reload();
+        function completeTask(id, reward) {
+            if (userState.completedTasks.includes(id)) return;
+            userState.completedTasks.push(id);
+            userState.cpulse += reward;
+            renderAll();
+            saveToFirebase();
+            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
         }
 
-        updateUI();
+        function dailyCheckIn() {
+            const today = new Date().toDateString();
+            if (userState.lastDaily === today) {
+                alert("Bugünkü günlük test ödülünüzü zaten aldınız!");
+                return;
+            }
+            userState.lastDaily = today;
+            userState.cpulse += 2.5;
+            userState.testTon += 10;
+            renderAll();
+            saveToFirebase();
+            alert("Günlük Test Check-in: +2.5 CPULSE ve +10 TEST_TON eklendi!");
+        }
+
+        function openWalletModal() {
+            document.getElementById("wUsername").innerText = "@" + username;
+            document.getElementById("wCpulse").innerText = userState.cpulse.toFixed(4) + " CPULSE";
+            document.getElementById("wTestTon").innerText = userState.testTon + " TEST_TON";
+            document.getElementById("walletModal").style.display = "flex";
+        }
+
+        function claimFaucet() {
+            userState.testTon += 20;
+            openWalletModal();
+            saveToFirebase();
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
+        }
+
+        async function openSettingsOrAdmin() {
+            if (isAdmin) {
+                try {
+                    const res = await fetch(`${DB_URL}/users.json`);
+                    const allUsers = await res.json();
+                    document.getElementById("adminTotalUsers").innerText = allUsers ? Object.keys(allUsers).length : 1;
+                } catch (e) {}
+                document.getElementById("adminModal").style.display = "flex";
+            } else {
+                alert(`CorePulse Lab v1.0 (Testnet)\nKullanıcı: @${username}\nDurum: Aktif`);
+            }
+        }
+
+        function adminBoostSelf() {
+            const amt = parseFloat(document.getElementById("adminAddTon").value);
+            if (!isNaN(amt) && amt > 0) {
+                userState.testTon += amt;
+                saveToFirebase();
+                renderAll();
+                closeModal("adminModal");
+                alert(`Admin işlemi başarılı: +${amt} TEST_TON eklendi.`);
+            }
+        }
+
+        async function resetCurrentUser() {
+            userState = {
+                username: username,
+                cpulse: 5.212,
+                testTon: 25,
+                mined: 0,
+                ownedRigs: [],
+                completedTasks: [],
+                lastDaily: "",
+                lastTick: Date.now()
+            };
+            await saveToFirebase();
+            renderAll();
+            closeModal("adminModal");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        function switchTab(tabName, el) {
+            document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+            document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+            document.getElementById(`tab-${tabName}`).classList.add("active");
+            el.classList.add("active");
+        }
+
+        function copyRefLink() {
+            const link = document.getElementById("refLinkText").innerText;
+            navigator.clipboard.writeText(link);
+            alert("Test davet bağlantısı kopyalandı!");
+        }
+
+        // Canlı Ping ve Bildirim Simülasyonu
+        const sampleNodes = ["@TallinnNode", "@BalticDev", "@EstLab01", "@CoreTester", "@NordicSim"];
+        setInterval(() => {
+            document.getElementById("pingDisplay").innerText = (Math.floor(Math.random() * 45) + 28) + "ms";
+            const node = sampleNodes[Math.floor(Math.random() * sampleNodes.length)];
+            const val = (Math.random() * 15 + 1.5).toFixed(2);
+            document.getElementById("liveTicker").innerHTML = `<strong>${node}</strong> <span class="ticker-amount">${val} CPULSE</span> simülasyon tamamladı`;
+        }, 5000);
+
+        loadFromFirebase();
     </script>
 </body>
 </html>
