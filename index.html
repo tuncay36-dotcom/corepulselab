@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CorePulse — Testnet Mining Simulation</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at top right, #1e1b4b, #090d16 70%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent-glow: rgba(0, 242, 254, 0.35);
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 2px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .core-orb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00f2fe 20%, #0284c7 80%);
+            box-shadow: 0 0 15px var(--accent-glow);
+            animation: pulseCore 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseCore {
+            0%, 100% { transform: scale(0.95); box-shadow: 0 0 10px var(--accent-glow); }
+            50% { transform: scale(1.08); box-shadow: 0 0 22px var(--primary); }
+        }
+
+        .testnet-badge {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+
+        .counter {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-shadow: 0 0 18px var(--accent-glow);
+            word-break: break-all;
+            margin-bottom: 4px;
+        }
+
+        .unit-tag { font-size: 13px; color: var(--secondary); font-weight: 700; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        .stat-val { font-size: 15px; font-weight: 700; margin-top: 4px; color: #fff; font-family: monospace; }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.15s;
+            margin-top: 14px;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-claim {
+            background: linear-gradient(90deg, #0284c7, #00f2fe);
+            color: #090d16;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-upgrade {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            color: #fff;
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            margin-right: 6px;
+            box-shadow: 0 0 8px var(--success);
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        .disclaimer {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+            margin-top: auto;
+            padding-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="brand">
+            <div class="core-orb"></div>
+            <span>CorePulse</span>
+        </div>
+        <div class="testnet-badge">TESTNET SANDBOX</div>
+    </div>
+
+    <div class="card">
+        <div class="label"><span class="status-dot"></span>Active Core Output</div>
+        <div class="counter" id="minedDisplay">0.0000000010</div>
+        <div class="unit-tag">CPULSE (Virtual Test Unit)</div>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="label">Test Balance</div>
+                <div class="stat-val" id="balanceDisplay">0.005000</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Pulse Rate / Sec</div>
+                <div class="stat-val" id="rateDisplay">0.00000100</div>
+            </div>
+        </div>
+
+        <button class="btn btn-claim" onclick="claimMined()">Collect CPULSE to Test Balance</button>
+    </div>
+
+    <div class="card">
+        <div class="label">Core Frequency Upgrade (Level <span id="levelDisplay">1</span>)</div>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.4;">
+            Use simulated CPULSE balance to double your virtual pulse generation speed.
+        </p>
+        <button class="btn btn-upgrade" id="upgradeBtn" onclick="upgradeRig()">
+            Upgrade Core 2x (Cost: 0.0050 CPULSE)
+        </button>
+        <button class="btn btn-reset" onclick="resetSimulation()">Reset Testnet Data</button>
+    </div>
+
+    <div class="disclaimer">
+        CorePulse Testnet is an experimental software simulation. Virtual CPULSE units carry zero monetary value and cannot be traded or withdrawn.
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        let state = JSON.parse(localStorage.getItem('corepulse_testnet_v1')) || {
+            balance: 0.0050,
+            mined: 0.000000001,
+            ratePerSec: 0.000001,
+            upgradeCost: 0.0050,
+            level: 1,
+            lastTick: Date.now()
+        };
+
+        const now = Date.now();
+        const offlineSeconds = (now - state.lastTick) / 1000;
+        if (offlineSeconds > 0) {
+            state.mined += offlineSeconds * state.ratePerSec;
+            state.lastTick = now;
+        }
+
+        function updateUI() {
+            document.getElementById('minedDisplay').innerText = state.mined.toFixed(10);
+            document.getElementById('balanceDisplay').innerText = state.balance.toFixed(6);
+            document.getElementById('rateDisplay').innerText = state.ratePerSec.toFixed(8);
+            document.getElementById('levelDisplay').innerText = state.level;
+            document.getElementById('upgradeBtn').innerText = `Upgrade Core 2x (Cost: ${state.upgradeCost.toFixed(4)} CPULSE)`;
+        }
+
+        function saveState() {
+            state.lastTick = Date.now();
+            localStorage.setItem('corepulse_testnet_v1', JSON.stringify(state));
+        }
+
+        setInterval(() => {
+            state.mined += state.ratePerSec * 0.1;
+            updateUI();
+        }, 100);
+
+        setInterval(saveState, 3000);
+
+        function claimMined() {
+            if (state.mined <= 0) return;
+            state.balance += state.mined;
+            state.mined = 0.000000001;
+            saveState();
+            updateUI();
+            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function upgradeRig() {
+            if (state.balance >= state.upgradeCost) {
+                state.balance -= state.upgradeCost;
+                state.ratePerSec *= 2;
+                state.upgradeCost *= 2.5;
+                state.level += 1;
+                saveState();
+                updateUI();
+                if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+            } else {
+                alert('Insufficient virtual CPULSE balance. Collect your active output first.');
+            }
+        }
+
+        function resetSimulation() {
+            localStorage.removeItem('corepulse_testnet_v1');
+            location.reload();
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
