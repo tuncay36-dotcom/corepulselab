@@ -214,6 +214,7 @@
             margin-bottom: 12px;
             line-height: 1.4;
         }
+
         .task-item {
             display: flex;
             justify-content: space-between;
@@ -412,6 +413,7 @@
             <div class="icon-btn" onclick="openAdminPanel()" title="Admin Panel">👑 Admin</div>
         </div>
     </div>
+
     <div id="tab-mine" class="tab-view active container">
         <div class="vip-highlight-banner" onclick="switchTab('friends', document.querySelectorAll('.nav-item')[1])">
             👑 INVITE 10 REFERRALS — VIP
@@ -454,7 +456,6 @@
             <div id="followTaskContainer"></div>
         </div>
     </div>
-
     <div id="tab-friends" class="tab-view container">
         <div class="vip-highlight-banner">👑 INVITE 10 REFERRALS — VIP</div>
 
@@ -509,7 +510,6 @@
             </div>
             <button class="btn-emerald" onclick="submitDeposit()">Submit TON Deposit</button>
         </div>
-
         <div class="section-card gold-border">
             <div class="section-title">📤 Withdraw Funds</div>
             <div class="withdraw-warning-box">
@@ -527,12 +527,12 @@
 
             <div class="input-group">
                 <label class="input-label">Your Receiving Wallet Address</label>
-                <input type="text" id="wdWalletInput" class="form-input" placeholder="Enter USDT TRC20 / BTC / Polygon address">
+                <input type="text" id="wdWalletInput" class="form-input" placeholder="Enter address">
             </div>
 
             <div class="input-group">
-                <label class="input-label">Withdrawal Amount (<span class="dyn-main-unit">TON</span>)</label>
-                <input type="number" id="wdAmountInput" class="form-input" placeholder="Enter amount">
+                <label class="input-label">Amount (<span class="dyn-main-unit">TON</span>)</label>
+                <input type="number" id="wdAmountInput" class="form-input" placeholder="0.00">
             </div>
             <button class="btn-gold" onclick="submitWithdraw()">Request Withdrawal</button>
         </div>
@@ -651,28 +651,43 @@
         const DB_HOST = ['gamelevel-5ce18-default-rtdb', 'firebaseio.com'].join('.');
         const DB_ROOT = 'https:/' + '/' + DB_HOST + '/corepulse_lab';
         const BOT_NAME = 'corepulselab_bot';
+        const APP_SHORT_NAME = 'CorePulse';
         const TG_BASE = 'https:/' + '/' + 't.me';
 
-        let userId = localStorage.getItem("cp_uid_v3") || "";
-        let username = localStorage.getItem("cp_uname_v3") || "";
-        let startParam = new URLSearchParams(window.location.search).get("startapp") || new URLSearchParams(window.location.search).get("ref") || "";
+        let userId = localStorage.getItem("cp_uid_v4") || "";
+        let username = localStorage.getItem("cp_uname_v4") || "";
+        let startParam = "";
+
+        function extractStartParam() {
+            const webApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+            if (webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.start_param) {
+                return String(webApp.initDataUnsafe.start_param).trim();
+            }
+            const sp = new URLSearchParams(window.location.search);
+            if (sp.get("startapp")) return String(sp.get("startapp")).trim();
+            if (sp.get("ref")) return String(sp.get("ref")).trim();
+
+            const hashStr = window.location.hash.replace(/^#/, "");
+            const hp = new URLSearchParams(hashStr);
+            if (hp.get("tgWebAppStartParam")) return String(hp.get("tgWebAppStartParam")).trim();
+
+            return "";
+        }
 
         function detectTelegramUser() {
+            const foundParam = extractStartParam();
+            if (foundParam) startParam = foundParam;
+
             const webApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
             if (webApp) {
                 webApp.ready();
                 webApp.expand();
-                if (webApp.initDataUnsafe) {
-                    if (webApp.initDataUnsafe.start_param) {
-                        startParam = String(webApp.initDataUnsafe.start_param);
-                    }
-                    if (webApp.initDataUnsafe.user && webApp.initDataUnsafe.user.id) {
-                        userId = String(webApp.initDataUnsafe.user.id);
-                        username = webApp.initDataUnsafe.user.username || webApp.initDataUnsafe.user.first_name || ("User_" + userId);
-                        localStorage.setItem("cp_uid_v3", userId);
-                        localStorage.setItem("cp_uname_v3", username);
-                        return true;
-                    }
+                if (webApp.initDataUnsafe && webApp.initDataUnsafe.user && webApp.initDataUnsafe.user.id) {
+                    userId = String(webApp.initDataUnsafe.user.id);
+                    username = webApp.initDataUnsafe.user.username || webApp.initDataUnsafe.user.first_name || ("User_" + userId);
+                    localStorage.setItem("cp_uid_v4", userId);
+                    localStorage.setItem("cp_uname_v4", username);
+                    return true;
                 }
             }
             return false;
@@ -771,6 +786,9 @@
         }
 
         async function initApp() {
+            const latestParam = extractStartParam();
+            if (latestParam) startParam = latestParam;
+
             try {
                 const cfgRes = await fetch(DB_ROOT + '/config.json');
                 const cfgData = await cfgRes.json();
@@ -792,9 +810,11 @@
                 }
             } catch (e) {}
 
-            if (isNewUser && startParam && startParam !== userId) {
-                userState.referredBy = startParam;
-                await processReferralReward(startParam);
+            if (startParam && startParam !== userId && (!userState.referredBy || isNewUser)) {
+                if (isNewUser || !userState.referredBy) {
+                    userState.referredBy = startParam;
+                    await processReferralReward(startParam);
+                }
             }
 
             const elapsed = (Date.now() - userState.lastTick) / 1000;
@@ -846,7 +866,7 @@
             document.getElementById("liveCounter").innerText = userState.mined.toFixed(8);
             document.getElementById("convRateDisplay").innerText = sysConfig.convertRate + " " + sysConfig.mineUnit + " = 1 " + sysConfig.mainUnit;
 
-            const refUrl = TG_BASE + '/' + BOT_NAME + '?startapp=' + userId;
+            const refUrl = TG_BASE + '/' + BOT_NAME + '/' + APP_SHORT_NAME + '?startapp=' + userId;
             document.getElementById("refLinkInput").value = refUrl;
             document.getElementById("refRewardText").innerText = sysConfig.refReward + " " + sysConfig.mineUnit;
             document.getElementById("myTgIdDisplay").innerText = userId + " (@" + username + ")";
