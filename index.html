@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CorePulse Lab — Gold & Emerald Edition</title>
+    <title>CorePulse — Cloud Mining & Nodes</title>
     <script>
         (function() {
             var s = document.createElement('script');
@@ -13,10 +13,10 @@
     </script>
     <style>
         :root {
-            --bg-dark: #070d0b;
-            --card-bg: #0f1a16;
-            --card-inner: #15241e;
-            --border-green: #1e352c;
+            --bg-dark: #060b09;
+            --card-bg: #0e1814;
+            --card-inner: #14221c;
+            --border-green: #1d342b;
             --border-gold: rgba(245, 158, 11, 0.45);
             --emerald: #10b981;
             --emerald-dark: #059669;
@@ -32,19 +32,19 @@
 
         body {
             background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at top center, rgba(16, 185, 129, 0.12) 0%, transparent 60%);
+            background-image: radial-gradient(circle at top center, rgba(16, 185, 129, 0.14) 0%, transparent 60%);
             color: var(--text-main);
             min-height: 100vh;
             padding-bottom: 85px;
         }
 
-        /* Üst Bar */
+        /* Top Bar */
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 12px 14px;
-            background: rgba(10, 18, 15, 0.95);
+            background: rgba(9, 16, 13, 0.95);
             border-bottom: 1px solid var(--border-gold);
             position: sticky;
             top: 0;
@@ -101,7 +101,7 @@
         .power-val { color: var(--gold); font-weight: 700; font-family: monospace; }
         .ping-val { color: var(--emerald); font-weight: 700; font-size: 11px; }
 
-        /* Altın-Yeşil Ana Sayaç Kutusu */
+        /* Main Live Counter */
         .miner-box {
             background: linear-gradient(145deg, #11221b 0%, #0b1410 100%);
             border: 1px solid var(--border-gold);
@@ -110,7 +110,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.12);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.14);
         }
 
         .live-counter {
@@ -128,7 +128,7 @@
             background: var(--gold-gradient);
             color: #090d0b;
             border: none;
-            padding: 11px 18px;
+            padding: 11px 20px;
             border-radius: 10px;
             font-weight: 800;
             font-size: 14px;
@@ -150,7 +150,7 @@
             gap: 6px;
         }
 
-        /* 8'li Cihaz Izgarası */
+        /* 8-Rig Grid */
         .rig-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -159,23 +159,32 @@
         }
 
         .rig-card {
-            background: var(--card-bg);
+            background: linear-gradient(180deg, #13201b 0%, #0c1411 100%);
             border: 1px solid var(--border-green);
             border-radius: 12px;
             padding: 8px 4px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
         }
         .rig-card.owned {
             border-color: var(--gold);
-            background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(16, 185, 129, 0.08) 100%);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, rgba(16, 185, 129, 0.1) 100%);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
         }
-        .rig-count { font-size: 11px; color: var(--text-muted); font-weight: 700; margin: 4px 0 2px; }
+        .rig-art {
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+        }
+        .rig-count { font-size: 11px; color: var(--text-muted); font-weight: 700; margin: 3px 0 2px; }
         .rig-card.owned .rig-count { color: var(--gold); }
-        .rig-price { font-size: 10px; font-weight: 700; color: var(--emerald); line-height: 1.2; }
+        .rig-price { font-size: 10px; font-weight: 800; color: var(--emerald); line-height: 1.2; }
 
-        /* Kartlar */
+        /* Cards */
         .section-card {
             background: var(--card-bg);
             border: 1px solid var(--border-green);
@@ -188,7 +197,7 @@
         .section-title { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
         .section-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
 
-        /* Görev Satırları */
+        /* Tasks */
         .task-item {
             display: flex;
             justify-content: space-between;
@@ -215,7 +224,7 @@
             background: var(--emerald-gradient);
             color: #fff;
             border: none;
-            padding: 7px 15px;
+            padding: 7px 16px;
             border-radius: 8px;
             font-weight: 700;
             font-size: 12px;
@@ -223,7 +232,7 @@
         }
         .btn-go.done { background: #1f2937; color: var(--text-muted); }
 
-        /* Form ve Giriş Alanları */
+        /* Inputs & Buttons */
         .input-group { margin-bottom: 10px; }
         .input-label { display: block; font-size: 11px; color: var(--gold); margin-bottom: 4px; font-weight: 600; }
         .form-input {
@@ -264,7 +273,7 @@
             margin-top: 6px;
         }
 
-        /* İşlem Kayıtları (Yatırma / Çekme Geçmişi) */
+        /* Transaction History */
         .tx-item {
             display: flex;
             justify-content: space-between;
@@ -286,7 +295,7 @@
         .status-approved { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
         .status-rejected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
 
-        /* Admin Kullanıcı Kartları */
+        /* Admin Cards */
         .admin-user-card {
             background: var(--bg-dark);
             border: 1px solid var(--border-gold);
@@ -297,7 +306,7 @@
         }
         .admin-user-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
 
-        /* Alt Navigasyon */
+        /* Bottom Nav */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -322,7 +331,7 @@
         }
         .nav-item.active { color: var(--gold); }
 
-        /* Modallar */
+        /* Modals */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -355,6 +364,15 @@
         .modal-title { font-size: 16px; font-weight: 800; color: var(--gold); }
         .modal-close { background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
 
+        .modal-preview-box {
+            background: radial-gradient(circle, #182b23 0%, #0b1310 100%);
+            border: 1px solid var(--border-green);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
         .spec-row {
             display: flex;
             justify-content: space-between;
@@ -369,7 +387,7 @@
 </head>
 <body>
 
-    <!-- Üst Bilgi Çubuğu -->
+    <!-- Top Bar -->
     <div class="top-bar">
         <div class="balance-group">
             <div class="balance-pill">
@@ -380,244 +398,249 @@
             <div class="balance-pill green">
                 <span>💎</span>
                 <span id="topMainBal">0.00</span>
-                <span class="dyn-main-unit">TEST_TON</span>
+                <span class="dyn-main-unit">TON</span>
             </div>
         </div>
         <div class="top-icons">
-            <div class="icon-btn" onclick="dailyCheckIn()" title="Günlük Ödül">📅</div>
-            <div class="icon-btn green" onclick="openModal('walletModal')" title="Cüzdan & İşlemler">💳</div>
-            <div class="icon-btn" onclick="openAdminOrInfo()" title="Admin / Ayarlar">⚙️</div>
+            <div class="icon-btn" onclick="dailyCheckIn()" title="Daily Reward">📅</div>
+            <div class="icon-btn green" onclick="openModal('walletModal')" title="Wallet & History">💳</div>
+            <div class="icon-btn" onclick="openAdminOrInfo()" title="Settings / Admin">⚙️</div>
         </div>
     </div>
 
-    <!-- SEKME 1: MADENCİLİK -->
+    <!-- TAB 1: MINING -->
     <div id="tab-mine" class="tab-view active container">
         <div class="power-row">
-            <div>Toplam Güç: <span class="power-val" id="powerRate">0.00077200</span> <span class="dyn-mine-unit" style="color:var(--emerald)">CPULSE</span>/s</div>
-            <div class="ping-val" id="pingDisplay">38ms • CANLI</div>
+            <div>Total Hashrate: <span class="power-val" id="powerRate">0.00077200</span> <span class="dyn-mine-unit" style="color:var(--emerald)">CPULSE</span>/s</div>
+            <div class="ping-val" id="pingDisplay">34ms • ONLINE</div>
         </div>
 
         <div class="miner-box">
             <div>
                 <div class="live-counter" id="liveCounter">0.00000000</div>
-                <div class="unit-label"><span class="dyn-mine-unit">CPULSE</span> Üretiliyor</div>
+                <div class="unit-label"><span class="dyn-mine-unit">CPULSE</span> Mining Active</div>
             </div>
-            <button class="btn-collect" onclick="collectMined()">Topla</button>
+            <button class="btn-collect" onclick="collectMined()">Collect</button>
         </div>
 
         <div class="ticker-bar">
             <span>👑</span>
-            <span id="liveTicker"><strong>@TallinnNode</strong> <span style="color:var(--gold); font-weight:700;">18.50</span> simülasyon tamamladı</span>
+            <span id="liveTicker"><strong>@NordicNode</strong> <span style="color:var(--gold); font-weight:700;">24.80</span> collected</span>
         </div>
 
-        <!-- 8'li Cihaz Izgarası -->
+        <!-- 8-Rig Realistic Hardware Grid -->
         <div class="rig-grid" id="rigGrid"></div>
 
-        <!-- Günlük Görevler -->
+        <!-- Daily Tasks -->
         <div class="section-card">
-            <div class="section-title">Günlük Görevler</div>
-            <div class="section-sub">Ekstra <span class="dyn-mine-unit">CPULSE</span> kazanmak için görevleri tamamlayın.</div>
+            <div class="section-title">Daily Tasks</div>
+            <div class="section-sub">Complete tasks to earn extra <span class="dyn-mine-unit">CPULSE</span> rewards.</div>
             <div id="dailyTasksList"></div>
         </div>
     </div>
 
-    <!-- SEKME 2: DÖNÜŞTÜRÜCÜ & GÖREVLER -->
+    <!-- TAB 2: CONVERTER & TASKS -->
     <div id="tab-convert" class="tab-view container">
         <div class="section-card gold-border">
-            <div class="section-title">🔄 Anlık Dönüştürücü</div>
-            <div class="section-sub">Kazdığınız <span class="dyn-mine-unit">CPULSE</span> bakiyesini <span class="dyn-main-unit">TEST_TON</span> bakiyesine çevirin. (Kur: <strong id="convRateDisplay" style="color:var(--gold)">100 = 1</strong>)</div>
+            <div class="section-title">🔄 Instant Converter</div>
+            <div class="section-sub">Swap your mined <span class="dyn-mine-unit">CPULSE</span> into <span class="dyn-main-unit">TON</span> instantly. (Rate: <strong id="convRateDisplay" style="color:var(--gold)">100 = 1</strong>)</div>
             
             <div class="input-group">
-                <label class="input-label">Dönüştürülecek Miktar (<span class="dyn-mine-unit">CPULSE</span>)</label>
-                <input type="number" id="convertInput" class="form-input" placeholder="Örn: 100" oninput="previewConvert()">
+                <label class="input-label">Amount to Convert (<span class="dyn-mine-unit">CPULSE</span>)</label>
+                <input type="number" id="convertInput" class="form-input" placeholder="e.g. 100" oninput="previewConvert()">
             </div>
             <div style="font-size:12px; color:var(--emerald); margin-bottom:8px; font-weight:700;">
-                Alacağınız Miktar: <span id="convertOutput">0.0000</span> <span class="dyn-main-unit">TEST_TON</span>
+                You Receive: <span id="convertOutput">0.0000</span> <span class="dyn-main-unit">TON</span>
             </div>
-            <button class="btn-gold" onclick="executeConvert()">Dönüştür</button>
+            <button class="btn-gold" onclick="executeConvert()">Convert Now</button>
         </div>
 
         <div class="section-card">
-            <div class="section-title">📋 Tüm Test Görevleri</div>
+            <div class="section-title">📋 Ecosystem Tasks</div>
             <div id="allTasksList"></div>
         </div>
     </div>
 
-    <!-- SEKME 3: GERÇEK TELEGRAM REFERANS SİSTEMİ -->
+    <!-- TAB 3: TELEGRAM REFERRAL NETWORK -->
     <div id="tab-friends" class="tab-view container">
         <div class="section-card gold-border">
-            <div class="section-title">👥 Gerçek Telegram Referans Ağı</div>
+            <div class="section-title">👥 Invite Friends</div>
             <div class="section-sub">
-                Arkadaşlarınız sizin linkinizle bota giriş yaptığında <strong>anında 5 <span class="dyn-mine-unit">CPULSE</span></strong> kazanırsınız ve 3 seviyeli (%5 - %3 - %2) otomatik komisyon aktif olur.
+                Earn <strong>5 <span class="dyn-mine-unit">CPULSE</span></strong> instantly for every friend who joins via your Telegram link, plus <strong>3-tier affiliate rewards (5% / 3% / 2%)</strong>.
             </div>
             <div style="display:flex; gap:6px; margin-bottom:10px;">
                 <input type="text" id="refLinkInput" class="form-input" readonly>
-                <button class="btn-gold" style="width:auto; margin:0; padding:0 16px;" onclick="copyRefLink()">Kopyala</button>
+                <button class="btn-gold" style="width:auto; margin:0; padding:0 16px;" onclick="copyRefLink()">Copy</button>
             </div>
-            <button class="btn-emerald" onclick="shareTelegramRef()">Telegram'da Arkadaşına Gönder</button>
+            <button class="btn-emerald" onclick="shareTelegramRef()">Share on Telegram</button>
         </div>
 
         <div class="section-card">
-            <div class="section-title">📊 Referans İstatistikleriniz</div>
+            <div class="section-title">📊 Affiliate Statistics</div>
             <div class="spec-row">
-                <span style="color:var(--text-muted)">Davet Ettiğiniz Üye Sayısı</span>
-                <span style="color:var(--gold); font-weight:800;" id="refCountDisplay">0 Kişi</span>
+                <span style="color:var(--text-muted)">Invited Friends</span>
+                <span style="color:var(--gold); font-weight:800;" id="refCountDisplay">0 Users</span>
             </div>
             <div class="spec-row">
-                <span style="color:var(--text-muted)">Referanslardan Gelen Kazanç</span>
+                <span style="color:var(--text-muted)">Referral Earnings</span>
                 <span style="color:var(--emerald); font-weight:800;" id="refEarnedDisplay">0.00 CPULSE</span>
             </div>
             <div class="spec-row" style="border:none;">
-                <span style="color:var(--text-muted)">Sizi Davet Eden</span>
-                <span style="color:#fff; font-weight:600;" id="referredByDisplay">Doğrudan Katılım</span>
+                <span style="color:var(--text-muted)">Invited By</span>
+                <span style="color:#fff; font-weight:600;" id="referredByDisplay">Direct Join</span>
             </div>
         </div>
     </div>
 
-    <!-- SEKME 4: CÜZDAN, YATIRMA & ÇEKME KAYITLARI -->
+    <!-- TAB 4: WALLET, DEPOSIT & WITHDRAWAL HISTORY -->
     <div id="tab-wallet" class="tab-view container">
         <div class="section-card gold-border">
-            <div class="section-title">💳 Testnet Cüzdan Adresi</div>
+            <div class="section-title">💳 Wallet Address</div>
             <div class="input-group">
-                <label class="input-label">Kayıtlı Cüzdan Adresiniz</label>
+                <label class="input-label">Your Payout Wallet Address</label>
                 <div style="display:flex; gap:6px;">
-                    <input type="text" id="userWalletInput" class="form-input" placeholder="Cüzdan adresinizi girin...">
-                    <button class="btn-gold" style="width:auto; margin:0; padding:0 14px;" onclick="saveUserWallet()">Kaydet</button>
+                    <input type="text" id="userWalletInput" class="form-input" placeholder="Enter your wallet address...">
+                    <button class="btn-gold" style="width:auto; margin:0; padding:0 14px;" onclick="saveUserWallet()">Save</button>
                 </div>
             </div>
         </div>
 
-        <!-- Yatırma & Çekme Formları -->
+        <!-- Deposit & Withdraw Forms -->
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
             <div class="section-card" style="margin:0;">
-                <div class="section-title" style="font-size:14px;">📥 Yatırma Bildir</div>
-                <input type="number" id="depAmountInput" class="form-input" placeholder="Miktar" style="margin-bottom:6px;">
-                <button class="btn-emerald" style="font-size:12px; padding:9px;" onclick="submitTransaction('deposit')">Yatırma Talebi</button>
+                <div class="section-title" style="font-size:14px;">📥 Deposit</div>
+                <input type="number" id="depAmountInput" class="form-input" placeholder="Amount" style="margin-bottom:6px;">
+                <button class="btn-emerald" style="font-size:12px; padding:9px;" onclick="submitTransaction('deposit')">Submit Deposit</button>
             </div>
             <div class="section-card" style="margin:0;">
-                <div class="section-title" style="font-size:14px;">📤 Çekim Talebi</div>
-                <input type="number" id="wdAmountInput" class="form-input" placeholder="Miktar" style="margin-bottom:6px;">
-                <button class="btn-gold" style="font-size:12px; padding:9px;" onclick="submitTransaction('withdraw')">Çekim Yap</button>
+                <div class="section-title" style="font-size:14px;">📤 Withdraw</div>
+                <input type="number" id="wdAmountInput" class="form-input" placeholder="Amount" style="margin-bottom:6px;">
+                <button class="btn-gold" style="font-size:12px; padding:9px;" onclick="submitTransaction('withdraw')">Withdraw</button>
             </div>
         </div>
 
-        <!-- Kullanıcı Yatırma & Çekme Geçmişi -->
+        <!-- Deposit & Withdrawal Records -->
         <div class="section-card">
-            <div class="section-title">📜 Yatırma ve Çekme Kayıtlarım</div>
-            <div class="section-sub">Tüm test yatırma ve çekme işlemlerinizin anlık durumu:</div>
+            <div class="section-title">📜 Deposit & Withdrawal History</div>
+            <div class="section-sub">Track the status of your recent transactions:</div>
             <div id="userTxHistoryList"></div>
         </div>
     </div>
 
-    <!-- Alt Navigasyon -->
+    <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="switchTab('mine', this)">
             <span style="font-size:17px;">⛏️</span>
-            <span>Kazım</span>
+            <span>Mining</span>
         </div>
         <div class="nav-item" onclick="switchTab('convert', this)">
             <span style="font-size:17px;">🔄</span>
-            <span>Dönüştür</span>
+            <span>Convert</span>
         </div>
         <div class="nav-item" onclick="switchTab('friends', this)">
             <span style="font-size:17px;">👥</span>
-            <span>Referans</span>
+            <span>Friends</span>
         </div>
         <div class="nav-item" onclick="switchTab('wallet', this)">
             <span style="font-size:17px;">💳</span>
-            <span>Cüzdan & Kayıt</span>
+            <span>Wallet</span>
         </div>
     </div>
 
-    <!-- Cihaz Kiralama Modalı -->
+    <!-- Rig Rental Modal -->
     <div class="modal-overlay" id="rigModal">
         <div class="modal-box">
             <div class="modal-header">
                 <div class="modal-title" id="mRigName">CorePulse Starter</div>
                 <button class="modal-close" onclick="closeModal('rigModal')">✕</button>
             </div>
+            <div class="modal-preview-box" id="mRigPreview"></div>
             <div class="spec-row">
-                <span style="color:var(--text-muted)">Süre</span>
-                <span style="font-weight:700;">30 Gün (Test)</span>
+                <span style="color:var(--text-muted)">Rental Duration</span>
+                <span style="font-weight:700;">30 Days</span>
             </div>
             <div class="spec-row">
-                <span style="color:var(--text-muted)">Günlük Kazanç</span>
+                <span style="color:var(--text-muted)">Daily Yield</span>
                 <span style="color:var(--emerald); font-weight:700;" id="mRigDaily">0</span>
             </div>
+            <div class="spec-row">
+                <span style="color:var(--text-muted)">Total Return</span>
+                <span style="color:var(--emerald); font-weight:700;" id="mRigTotal">0</span>
+            </div>
             <div class="spec-row" style="border:none;">
-                <span style="color:var(--text-muted)">Kiralama Maliyeti</span>
+                <span style="color:var(--text-muted)">Price</span>
                 <span style="color:var(--gold); font-weight:800;" id="mRigPrice">0</span>
             </div>
-            <button class="btn-gold" id="mRentBtn" onclick="confirmRentRig()">Sanal Kiralama Başlat</button>
+            <button class="btn-gold" id="mRentBtn" onclick="confirmRentRig()">Rent Miner</button>
         </div>
     </div>
 
-    <!-- Cüzdan Özet Modalı -->
+    <!-- Quick Wallet Summary Modal -->
     <div class="modal-overlay" id="walletModal">
         <div class="modal-box">
             <div class="modal-header">
-                <div class="modal-title">💳 Hızlı Cüzdan Özeti</div>
+                <div class="modal-title">💳 Account Summary</div>
                 <button class="modal-close" onclick="closeModal('walletModal')">✕</button>
             </div>
             <div class="spec-row">
-                <span style="color:var(--text-muted)">Üye Adı</span>
-                <span style="font-weight:700;" id="wModalName">@Kullanici</span>
+                <span style="color:var(--text-muted)">Username</span>
+                <span style="font-weight:700;" id="wModalName">@User</span>
             </div>
             <div class="spec-row">
-                <span style="color:var(--text-muted)">Kazım Bakiyesi</span>
+                <span style="color:var(--text-muted)">Mined Balance</span>
                 <span style="color:var(--gold); font-weight:700;" id="wModalMine">0</span>
             </div>
             <div class="spec-row" style="border:none;">
-                <span style="color:var(--text-muted)">Ana Bakiye</span>
+                <span style="color:var(--text-muted)">Main Balance</span>
                 <span style="color:var(--emerald); font-weight:700;" id="wModalMain">0</span>
             </div>
-            <button class="btn-emerald" onclick="closeModal('walletModal'); switchTab('wallet', document.querySelectorAll('.nav-item')[3]);">Yatırma / Çekme Kayıtlarına Git</button>
+            <button class="btn-emerald" onclick="closeModal('walletModal'); switchTab('wallet', document.querySelectorAll('.nav-item')[3]);">Open Deposit & Withdrawal Records</button>
         </div>
     </div>
 
-    <!-- @Tuncay3615 ADMIN PANELİ MODALI -->
+    <!-- @Tuncay3615 ADMIN CONTROL PANEL -->
     <div class="modal-overlay" id="adminModal">
         <div class="modal-box">
             <div class="modal-header">
-                <div class="modal-title">👑 Admin Kontrol Merkezi</div>
+                <div class="modal-title">👑 Admin Control Center</div>
                 <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
             </div>
 
-            <!-- 1. Para Birimi & Kazanç Ayarları -->
+            <!-- 1. Currency & Yield Settings -->
             <div style="background:var(--card-inner); padding:10px; border-radius:10px; border:1px solid var(--border-green); margin-bottom:12px;">
-                <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:8px;">⚙️ Sistem & Kazanç Ayarları</div>
+                <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:8px;">⚙️ Currency & Yield Configuration</div>
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
                     <div>
-                        <label class="input-label">Kazım Birimi</label>
+                        <label class="input-label">Mining Currency</label>
                         <input type="text" id="admMineUnit" class="form-input" placeholder="CPULSE">
                     </div>
                     <div>
-                        <label class="input-label">Ana Para Birimi</label>
-                        <input type="text" id="admMainUnit" class="form-input" placeholder="TEST_TON">
+                        <label class="input-label">Main Currency</label>
+                        <input type="text" id="admMainUnit" class="form-input" placeholder="TON">
                     </div>
                 </div>
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
                     <div>
-                        <label class="input-label">Kazanç Çarpanı (1 = Normal)</label>
+                        <label class="input-label">Yield Multiplier (1.0 = Base)</label>
                         <input type="number" step="0.1" id="admYieldMult" class="form-input" placeholder="1.0">
                     </div>
                     <div>
-                        <label class="input-label">Dönüşüm Oranı (Kaç Kazım = 1 Ana)</label>
+                        <label class="input-label">Swap Rate (Mined = 1 Main)</label>
                         <input type="number" id="admConvRate" class="form-input" placeholder="100">
                     </div>
                 </div>
-                <button class="btn-gold" onclick="saveAdminSettings()">Ayarları Tüm Sisteme Uygula</button>
+                <button class="btn-gold" onclick="saveAdminSettings()">Apply Global Settings</button>
             </div>
 
-            <!-- 2. Bekleyen Yatırma / Çekme Talepleri -->
+            <!-- 2. Pending Deposits & Withdrawals -->
             <div style="margin-bottom:12px;">
-                <div style="font-size:13px; font-weight:800; color:var(--emerald); margin-bottom:6px;">⏳ Onay Bekleyen İşlemler</div>
+                <div style="font-size:13px; font-weight:800; color:var(--emerald); margin-bottom:6px;">⏳ Pending Transactions</div>
                 <div id="adminPendingTxList" style="max-height:160px; overflow-y:auto;"></div>
             </div>
 
-            <!-- 3. Tüm Üyelerin Adı, Cüzdanı ve Bakiyesi -->
+            <!-- 3. All Members: Name, Wallet & Balances -->
             <div>
-                <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:6px;">👥 Kayıtlı Üyeler, Cüzdanlar & Bakiyeler (<span id="admUserCount">0</span>)</div>
+                <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:6px;">👥 Registered Users, Wallets & Balances (<span id="admUserCount">0</span>)</div>
                 <div id="adminUsersList" style="max-height:220px; overflow-y:auto;"></div>
             </div>
         </div>
@@ -626,11 +649,10 @@
         const tg = window.Telegram ? window.Telegram.WebApp : null;
         if (tg) tg.expand();
 
-        // Kesilmeye karşı korumalı dinamik adresler
+        // Protected dynamic endpoints
         const DB_ROOT = 'https:' + '//' + 'firebaseio.com' + '/corepulse_lab';
         const BOT_USERNAME = 'corepulselab_bot';
 
-        // Telegram Kullanıcı & Başlangıç Referans Parametresi Okuma
         const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user)
             ? tg.initDataUnsafe.user
             : { id: "3615001", username: "Tuncay3615", first_name: "Tuncay" };
@@ -640,33 +662,32 @@
             : (new URLSearchParams(window.location.search).get("ref") || "");
 
         const userId = String(tgUser.id);
-        const username = tgUser.username || tgUser.first_name || ("Uye_" + userId.slice(-4));
+        const username = tgUser.username || tgUser.first_name || ("User_" + userId.slice(-4));
         const isAdmin = (username.toLowerCase() === "tuncay3615");
 
-        // Varsayılan Sistem Ayarları (Admin tarafından değiştirilebilir)
         let sysConfig = {
             mineUnit: "CPULSE",
-            mainUnit: "TEST_TON",
+            mainUnit: "TON",
             yieldMultiplier: 1.0,
             convertRate: 100
         };
 
         const RIGS = [
-            { id: 0, name: "Starter Node", price: 5, baseDaily: 66.7008 },
-            { id: 1, name: "Basic Node", price: 10, baseDaily: 155.52 },
-            { id: 2, name: "Pro Node", price: 20, baseDaily: 345.60 },
-            { id: 3, name: "Cluster Node", price: 35, baseDaily: 665.28 },
-            { id: 4, name: "Rack V2", price: 60, baseDaily: 1244.16 },
-            { id: 5, name: "Matrix Core", price: 100, baseDaily: 2246.40 },
-            { id: 6, name: "Tower Core", price: 150, baseDaily: 3628.80 },
-            { id: 7, name: "Ultimate Core", price: 200, baseDaily: 5443.20 }
+            { id: 0, name: "CorePulse Starter S1", price: 5, baseDaily: 66.7008 },
+            { id: 1, name: "CorePulse Dual-Fan S2", price: 10, baseDaily: 155.52 },
+            { id: 2, name: "CorePulse Pro Rig V3", price: 20, baseDaily: 345.60 },
+            { id: 3, name: "CorePulse Quad-Cluster", price: 35, baseDaily: 665.28 },
+            { id: 4, name: "CorePulse Gold Rack", price: 60, baseDaily: 1244.16 },
+            { id: 5, name: "CorePulse Matrix Blade", price: 100, baseDaily: 2246.40 },
+            { id: 6, name: "CorePulse Server Tower", price: 150, baseDaily: 3628.80 },
+            { id: 7, name: "CorePulse Hydro Ultimate", price: 200, baseDaily: 5443.20 }
         ];
 
         const TASKS = [
-            { id: "t1", title: "CorePulse Duyuru Kanalı", reward: 5, icon: "📢", daily: true },
-            { id: "t2", title: "Estonia Tech Sandbox İncele", reward: 5, icon: "🇪🇪", daily: true },
-            { id: "t3", title: "1 Arkadaş Davet Et", reward: 10, icon: "👥", daily: false },
-            { id: "t4", title: "Cüzdan Adresini Kaydet", reward: 5, icon: "💳", daily: false }
+            { id: "t1", title: "Join Official Channel", reward: 5, icon: "📢", daily: true },
+            { id: "t2", title: "Share Story on Telegram", reward: 5, icon: "📲", daily: true },
+            { id: "t3", title: "Invite 1 Active Friend", reward: 10, icon: "👥", daily: false },
+            { id: "t4", title: "Connect Payout Wallet", reward: 5, icon: "💳", daily: false }
         ];
 
         let userState = {
@@ -687,12 +708,86 @@
 
         let selectedRigId = 0;
 
-        function getRigSvg(tier) {
-            return `<svg width="36" height="36" viewBox="0 0 48 48" fill="none">
-                <rect x="6" y="10" width="36" height="28" rx="6" fill="#15241e" stroke="#fbbf24" stroke-width="2"/>
-                <circle cx="18" cy="24" r="5" fill="#10b981"/>
-                <circle cx="30" cy="24" r="5" fill="#fbbf24"/>
-            </svg>`;
+        // Detailed Realistic 3D Isometric Mining Hardware Renderer
+        function getRealisticRigArt(tier, size = 52) {
+            const defs = `
+                <defs>
+                    <linearGradient id="metalDark_${tier}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2c3532"/>
+                        <stop offset="50%" stop-color="#181f1d"/>
+                        <stop offset="100%" stop-color="#0c100f"/>
+                    </linearGradient>
+                    <linearGradient id="goldTrim_${tier}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fde68a"/>
+                        <stop offset="50%" stop-color="#f59e0b"/>
+                        <stop offset="100%" stop-color="#b45309"/>
+                    </linearGradient>
+                    <radialGradient id="fanGlow_${tier}" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.9"/>
+                        <stop offset="65%" stop-color="#059669" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#064e3b" stop-opacity="0.9"/>
+                    </radialGradient>
+                </defs>`;
+
+            if (tier === 0) {
+                // Single 3D ASIC Miner Box
+                return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
+                    <polygon points="18,24 52,12 68,20 34,32" fill="#374151" stroke="url(#goldTrim_${tier})" stroke-width="1.2"/>
+                    <polygon points="34,32 68,20 68,54 34,66" fill="url(#metalDark_${tier})" stroke="#1f2937" stroke-width="1.2"/>
+                    <polygon points="18,24 34,32 34,66 18,58" fill="#111816" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
+                    <ellipse cx="26" cy="45" rx="6.5" ry="11" fill="url(#fanGlow_${tier})" stroke="#fbbf24" stroke-width="1.2"/>
+                    <circle cx="26" cy="45" r="2.2" fill="#fbbf24"/>
+                    <rect x="40" y="34" width="22" height="4" rx="1" transform="skewY(-19)" fill="#10b981" opacity="0.8"/>
+                    <circle cx="42" cy="54" r="1.8" fill="#10b981"/>
+                    <circle cx="47" cy="52" r="1.8" fill="#fbbf24"/>
+                </svg>`;
+            } else if (tier === 1) {
+                // Dual-Fan Heavy ASIC
+                return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
+                    <polygon points="14,22 54,10 70,18 30,30" fill="#374151" stroke="url(#goldTrim_${tier})" stroke-width="1.2"/>
+                    <polygon points="30,30 70,18 70,56 30,68" fill="url(#metalDark_${tier})" stroke="#374151" stroke-width="1.2"/>
+                    <polygon points="14,22 30,30 30,68 14,60" fill="#0f1715" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
+                    <ellipse cx="22" cy="39" rx="5.5" ry="7.5" fill="url(#fanGlow_${tier})" stroke="#fbbf24" stroke-width="1"/>
+                    <ellipse cx="22" cy="55" rx="5.5" ry="7.5" fill="url(#fanGlow_${tier})" stroke="#fbbf24" stroke-width="1"/>
+                    <path d="M36,24 L62,16 M36,27 L62,19" stroke="#f59e0b" stroke-width="1.5"/>
+                </svg>`;
+            } else if (tier === 2 || tier === 3) {
+                // Multi-GPU Open Mining Frame
+                return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
+                    <polygon points="10,28 48,14 72,24 34,38" fill="none" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
+                    <polygon points="10,56 48,42 72,52 34,66" fill="#111816" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
+                    <line x1="10" y1="28" x2="10" y2="56" stroke="#fbbf24" stroke-width="1.8"/>
+                    <line x1="34" y1="38" x2="34" y2="66" stroke="#fbbf24" stroke-width="1.8"/>
+                    <line x1="72" y1="24" x2="72" y2="52" stroke="#fbbf24" stroke-width="1.8"/>
+                    <rect x="18" y="34" width="6" height="22" rx="1" fill="#1f2937" stroke="#10b981" stroke-width="1"/>
+                    <rect x="28" y="30" width="6" height="22" rx="1" fill="#1f2937" stroke="#10b981" stroke-width="1"/>
+                    <rect x="38" y="26" width="6" height="22" rx="1" fill="#1f2937" stroke="#10b981" stroke-width="1"/>
+                    <rect x="48" y="22" width="6" height="22" rx="1" fill="#1f2937" stroke="#fbbf24" stroke-width="1"/>
+                </svg>`;
+            } else if (tier === 4 || tier === 5) {
+                // High-Density Gold Matrix Rack
+                return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
+                    <polygon points="16,16 50,8 66,15 32,23" fill="#27302d" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
+                    <polygon points="16,16 32,23 32,70 16,62" fill="#0d1412" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
+                    <polygon points="32,23 66,15 66,62 32,70" fill="url(#metalDark_${tier})" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
+                    <line x1="32" y1="35" x2="66" y2="27" stroke="#fbbf24" stroke-width="1.2"/>
+                    <line x1="32" y1="47" x2="66" y2="39" stroke="#fbbf24" stroke-width="1.2"/>
+                    <line x1="32" y1="59" x2="66" y2="51" stroke="#fbbf24" stroke-width="1.2"/>
+                    <circle cx="38" cy="29" r="2" fill="#10b981"/><circle cx="44" cy="27.5" r="2" fill="#10b981"/>
+                    <circle cx="38" cy="41" r="2" fill="#fbbf24"/><circle cx="44" cy="39.5" r="2" fill="#10b981"/>
+                    <circle cx="38" cy="53" r="2" fill="#10b981"/><circle cx="44" cy="51.5" r="2" fill="#fbbf24"/>
+                </svg>`;
+            } else {
+                // Immersion Liquid-Cooled Data Center Tank (Tier 6 & 7)
+                return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
+                    <polygon points="12,26 48,12 70,22 34,36" fill="rgba(16,185,129,0.25)" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
+                    <polygon points="12,26 34,36 34,66 12,56" fill="#0b1411" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
+                    <polygon points="34,36 70,22 70,52 34,66" fill="url(#metalDark_${tier})" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
+                    <polygon points="38,38 66,27 66,47 38,58" fill="url(#fanGlow_${tier})" stroke="#10b981" stroke-width="1"/>
+                    <path d="M18,22 C18,14 30,14 30,22" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                    <circle cx="23" cy="46" r="4" fill="#10b981" opacity="0.85"/>
+                </svg>`;
+            }
         }
 
         function getRatePerSec() {
@@ -704,7 +799,6 @@
             return (daily * (parseFloat(sysConfig.yieldMultiplier) || 1)) / 86400;
         }
 
-        // Başlangıç Yüklemesi (Ayarlar + Kullanıcı + Referans Kontrolü)
         async function initApp() {
             try {
                 const cfgRes = await fetch(`${DB_ROOT}/config.json`);
@@ -726,13 +820,11 @@
                 }
             } catch (e) {}
 
-            // Gerçek Telegram Referans Kaydı (İlk girişte tetiklenir)
             if (isNewUser && startParam && startParam !== userId) {
                 userState.referredBy = startParam;
                 await processReferralReward(startParam);
             }
 
-            // Çevrimdışı kazım ekleme
             const elapsed = (Date.now() - userState.lastTick) / 1000;
             if (elapsed > 0) {
                 userState.mined += elapsed * getRatePerSec();
@@ -743,22 +835,18 @@
             loadUserTransactions();
         }
 
-        // Gerçek Telegram Referans Ödül Dağıtımı
         async function processReferralReward(inviterId) {
             try {
                 const invRes = await fetch(`${DB_ROOT}/users/${inviterId}.json`);
                 const invData = await invRes.json();
                 if (invData) {
-                    const updatedCount = (invData.refCount || 0) + 1;
-                    const updatedEarned = (invData.refEarned || 0) + 5;
-                    const updatedMineBal = (invData.mineBalance || 0) + 5;
                     await fetch(`${DB_ROOT}/users/${inviterId}.json`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
-                            refCount: updatedCount,
-                            refEarned: updatedEarned,
-                            mineBalance: updatedMineBal
+                            refCount: (invData.refCount || 0) + 1,
+                            refEarned: (invData.refEarned || 0) + 5,
+                            mineBalance: (invData.mineBalance || 0) + 5
                         })
                     });
                 }
@@ -777,7 +865,6 @@
         }
 
         function renderAll() {
-            // Dinamik Para Birimi Etiketleri
             document.querySelectorAll(".dyn-mine-unit").forEach(el => el.innerText = sysConfig.mineUnit);
             document.querySelectorAll(".dyn-main-unit").forEach(el => el.innerText = sysConfig.mainUnit);
 
@@ -787,27 +874,24 @@
             document.getElementById("liveCounter").innerText = userState.mined.toFixed(8);
             document.getElementById("convRateDisplay").innerText = `${sysConfig.convertRate} ${sysConfig.mineUnit} = 1 ${sysConfig.mainUnit}`;
 
-            // Gerçek Telegram Davet Linki
             const refUrl = 'https:' + '//' + 't.me/' + BOT_USERNAME + '?startapp=' + userId;
             document.getElementById("refLinkInput").value = refUrl;
-            document.getElementById("refCountDisplay").innerText = `${userState.refCount || 0} Kişi`;
+            document.getElementById("refCountDisplay").innerText = `${userState.refCount || 0} Users`;
             document.getElementById("refEarnedDisplay").innerText = `${(userState.refEarned || 0).toFixed(2)} ${sysConfig.mineUnit}`;
-            document.getElementById("referredByDisplay").innerText = userState.referredBy ? `ID: ${userState.referredBy}` : "Doğrudan Katılım";
+            document.getElementById("referredByDisplay").innerText = userState.referredBy ? `ID: ${userState.referredBy}` : "Direct Join";
             document.getElementById("userWalletInput").value = userState.walletAddress || "";
 
-            // Cüzdan Modalı
             document.getElementById("wModalName").innerText = "@" + username;
             document.getElementById("wModalMine").innerText = `${userState.mineBalance.toFixed(4)} ${sysConfig.mineUnit}`;
             document.getElementById("wModalMain").innerText = `${userState.mainBalance.toFixed(2)} ${sysConfig.mainUnit}`;
 
-            // 8'li Rig Izgarası
             const grid = document.getElementById("rigGrid");
             grid.innerHTML = "";
             RIGS.forEach(rig => {
                 const owned = userState.ownedRigs.includes(rig.id);
                 grid.innerHTML += `
                     <div class="rig-card ${owned ? "owned" : ""}" onclick="openRigModal(${rig.id})">
-                        <div>${getRigSvg(rig.id)}</div>
+                        <div class="rig-art">${getRealisticRigArt(rig.id, 52)}</div>
                         <div class="rig-count">${owned ? "1 / 1" : "0 / 1"}</div>
                         <div class="rig-price">${rig.price}<br>${sysConfig.mainUnit}</div>
                     </div>`;
@@ -831,12 +915,11 @@
                                 <div class="task-reward">+${t.reward} ${sysConfig.mineUnit}</div>
                             </div>
                         </div>
-                        <button class="btn-go ${done ? "done" : ""}" onclick="completeTask('${t.id}', ${t.reward})">${done ? "Alındı" : "Go"}</button>
+                        <button class="btn-go ${done ? "done" : ""}" onclick="completeTask('${t.id}', ${t.reward})">${done ? "Claimed" : "Go"}</button>
                     </div>`;
             });
         }
 
-        // Canlı Sayaç Döngüsü
         setInterval(() => {
             userState.mined += getRatePerSec() * 0.1;
             document.getElementById("liveCounter").innerText = userState.mined.toFixed(8);
@@ -853,7 +936,6 @@
             if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
         }
 
-        // Dönüştürücü Fonksiyonları
         function previewConvert() {
             const val = parseFloat(document.getElementById("convertInput").value) || 0;
             const out = val / (parseFloat(sysConfig.convertRate) || 100);
@@ -863,7 +945,7 @@
         function executeConvert() {
             const val = parseFloat(document.getElementById("convertInput").value);
             if (!val || val <= 0 || val > userState.mineBalance) {
-                alert("Geçersiz veya yetersiz bakiye!");
+                alert("Invalid or insufficient balance!");
                 return;
             }
             const gained = val / (parseFloat(sysConfig.convertRate) || 100);
@@ -873,31 +955,29 @@
             previewConvert();
             renderAll();
             saveUser();
-            alert(`Dönüşüm başarılı: +${gained.toFixed(4)} ${sysConfig.mainUnit} eklendi!`);
+            alert(`Converted successfully: +${gained.toFixed(4)} ${sysConfig.mainUnit} added!`);
         }
 
-        // Cüzdan & Yatırma / Çekme Kayıtları
         function saveUserWallet() {
-            const addr = document.getElementById("userWalletInput").value.trim();
-            userState.walletAddress = addr;
+            userState.walletAddress = document.getElementById("userWalletInput").value.trim();
             saveUser();
-            alert("Cüzdan adresiniz kaydedildi!");
+            alert("Wallet address saved!");
         }
 
         async function submitTransaction(type) {
             const inputId = type === "deposit" ? "depAmountInput" : "wdAmountInput";
             const amt = parseFloat(document.getElementById(inputId).value);
             if (!amt || amt <= 0) {
-                alert("Lütfen geçerli bir miktar girin.");
+                alert("Please enter a valid amount.");
                 return;
             }
             if (!userState.walletAddress) {
-                alert("Lütfen önce yukarıdan cüzdan adresinizi kaydedin.");
+                alert("Please save your wallet address first.");
                 return;
             }
             if (type === "withdraw") {
                 if (amt > userState.mainBalance) {
-                    alert("Yetersiz bakiye!");
+                    alert("Insufficient balance!");
                     return;
                 }
                 userState.mainBalance -= amt;
@@ -912,8 +992,8 @@
                 type: type,
                 amount: amt,
                 unit: sysConfig.mainUnit,
-                status: "Bekliyor",
-                date: new Date().toLocaleString("tr-TR")
+                status: "Pending",
+                date: new Date().toLocaleString("en-US")
             };
 
             await fetch(`${DB_ROOT}/transactions.json`, {
@@ -924,28 +1004,28 @@
 
             document.getElementById(inputId).value = "";
             loadUserTransactions();
-            alert(type === "deposit" ? "Yatırma bildiriminiz kaydedildi!" : "Çekim talebiniz oluşturuldu ve kayıtlara eklendi!");
+            alert(type === "deposit" ? "Deposit request submitted!" : "Withdrawal request submitted!");
         }
 
         async function loadUserTransactions() {
             const container = document.getElementById("userTxHistoryList");
-            container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>Kayıtlar yükleniyor...</div>";
+            container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>Loading records...</div>";
             try {
                 const res = await fetch(`${DB_ROOT}/transactions.json`);
                 const data = await res.json();
                 container.innerHTML = "";
                 if (!data) {
-                    container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>Henüz yatırma veya çekme kaydınız yok.</div>";
+                    container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>No deposit or withdrawal records yet.</div>";
                     return;
                 }
                 const entries = Object.entries(data).filter(([k, v]) => v.userId === userId).reverse();
                 if (entries.length === 0) {
-                    container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>Henüz yatırma veya çekme kaydınız yok.</div>";
+                    container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>No deposit or withdrawal records yet.</div>";
                     return;
                 }
                 entries.forEach(([key, tx]) => {
-                    const cls = tx.status === "Onaylandı" ? "status-approved" : (tx.status === "Reddedildi" ? "status-rejected" : "status-pending");
-                    const label = tx.type === "deposit" ? "📥 Yatırma" : "📤 Çekme";
+                    const cls = tx.status === "Approved" ? "status-approved" : (tx.status === "Rejected" ? "status-rejected" : "status-pending");
+                    const label = tx.type === "deposit" ? "📥 Deposit" : "📤 Withdrawal";
                     container.innerHTML += `
                         <div class="tx-item">
                             <div>
@@ -958,15 +1038,17 @@
             } catch (e) {}
         }
 
-        // Cihaz Kiralama
         function openRigModal(id) {
             selectedRigId = id;
             const rig = RIGS.find(r => r.id === id);
             const mult = parseFloat(sysConfig.yieldMultiplier) || 1;
+            const daily = rig.baseDaily * mult;
             document.getElementById("mRigName").innerText = rig.name;
-            document.getElementById("mRigDaily").innerText = `${(rig.baseDaily * mult).toFixed(4)} ${sysConfig.mineUnit}`;
+            document.getElementById("mRigPreview").innerHTML = getRealisticRigArt(id, 92);
+            document.getElementById("mRigDaily").innerText = `${daily.toFixed(4)} ${sysConfig.mineUnit}`;
+            document.getElementById("mRigTotal").innerText = `${(daily * 30).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${sysConfig.mineUnit}`;
             document.getElementById("mRigPrice").innerText = `${rig.price} ${sysConfig.mainUnit}`;
-            document.getElementById("mRentBtn").innerText = userState.ownedRigs.includes(id) ? "Aktif Cihaz" : "Sanal Kiralama Başlat";
+            document.getElementById("mRentBtn").innerText = userState.ownedRigs.includes(id) ? "Active Miner" : "Rent Miner";
             document.getElementById("rigModal").style.display = "flex";
         }
 
@@ -980,7 +1062,7 @@
                 renderAll();
                 saveUser();
             } else {
-                alert(`Yetersiz ${sysConfig.mainUnit} bakiyesi!`);
+                alert(`Insufficient ${sysConfig.mainUnit} balance!`);
             }
         }
 
@@ -995,34 +1077,34 @@
         function dailyCheckIn() {
             const today = new Date().toDateString();
             if (userState.lastDaily === today) {
-                alert("Bugünkü günlük ödülünüzü zaten aldınız!");
+                alert("You have already claimed today's reward!");
                 return;
             }
             userState.lastDaily = today;
             userState.mineBalance += 5;
             renderAll();
             saveUser();
-            alert(`Günlük ödül: +5 ${sysConfig.mineUnit} eklendi!`);
+            alert(`Daily Check-in: +5 ${sysConfig.mineUnit} added!`);
         }
 
         function copyRefLink() {
             const el = document.getElementById("refLinkInput");
             el.select();
             navigator.clipboard.writeText(el.value);
-            alert("Telegram referans linkiniz kopyalandı!");
+            alert("Referral link copied!");
         }
 
         function shareTelegramRef() {
             const link = document.getElementById("refLinkInput").value;
-            const shareUrl = 'https:' + '//' + 't.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('CorePulse Lab Testnet madenciliğine katıl!');
+            const shareUrl = 'https:' + '//' + 't.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Join CorePulse Cloud Mining and start earning!');
             if (tg) tg.openTelegramLink(shareUrl);
             else window.open(shareUrl, "_blank");
         }
 
-        // @Tuncay3615 ADMIN PANELİ FONKSİYONLARI
+        // @Tuncay3615 ADMIN PANEL
         async function openAdminOrInfo() {
             if (!isAdmin) {
-                alert(`CorePulse Lab\nÜye: @${username}\nID: ${userId}`);
+                alert(`CorePulse Node\nUser: @${username}\nID: ${userId}`);
                 return;
             }
             document.getElementById("admMineUnit").value = sysConfig.mineUnit;
@@ -1035,7 +1117,7 @@
 
         async function saveAdminSettings() {
             sysConfig.mineUnit = document.getElementById("admMineUnit").value.trim() || "CPULSE";
-            sysConfig.mainUnit = document.getElementById("admMainUnit").value.trim() || "TEST_TON";
+            sysConfig.mainUnit = document.getElementById("admMainUnit").value.trim() || "TON";
             sysConfig.yieldMultiplier = parseFloat(document.getElementById("admYieldMult").value) || 1.0;
             sysConfig.convertRate = parseFloat(document.getElementById("admConvRate").value) || 100;
 
@@ -1045,13 +1127,12 @@
                 body: JSON.stringify(sysConfig)
             });
             renderAll();
-            alert("Para birimleri, kazanç çarpanı ve dönüşüm oranı güncellendi!");
+            alert("Global currencies, yield multiplier, and swap rate updated!");
         }
 
         async function loadAdminData() {
-            // Tüm Üyeleri Getir
             const uListEl = document.getElementById("adminUsersList");
-            uListEl.innerHTML = "Yükleniyor...";
+            uListEl.innerHTML = "Loading...";
             try {
                 const res = await fetch(`${DB_ROOT}/users.json`);
                 const users = await res.json();
@@ -1063,22 +1144,21 @@
                         uListEl.innerHTML += `
                             <div class="admin-user-card">
                                 <div class="admin-user-row">
-                                    <strong style="color:var(--gold)">@${u.username || "İsimsiz"}</strong>
+                                    <strong style="color:var(--gold)">@${u.username || "Unnamed"}</strong>
                                     <span style="color:var(--text-muted)">ID: ${u.id}</span>
                                 </div>
                                 <div class="admin-user-row">
-                                    <span>Kazım: <strong style="color:#fff">${(u.mineBalance || 0).toFixed(2)} ${sysConfig.mineUnit}</strong></span>
-                                    <span>Ana: <strong style="color:var(--emerald)">${(u.mainBalance || 0).toFixed(2)} ${sysConfig.mainUnit}</strong></span>
+                                    <span>Mined: <strong style="color:#fff">${(u.mineBalance || 0).toFixed(2)} ${sysConfig.mineUnit}</strong></span>
+                                    <span>Main: <strong style="color:var(--emerald)">${(u.mainBalance || 0).toFixed(2)} ${sysConfig.mainUnit}</strong></span>
                                 </div>
                                 <div style="font-size:11px; color:var(--text-muted); word-break:break-all;">
-                                    💳 Cüzdan: <span style="color:#e5e7eb">${u.walletAddress || "Kayıtlı değil"}</span>
+                                    💳 Wallet: <span style="color:#e5e7eb">${u.walletAddress || "Not set"}</span>
                                 </div>
                             </div>`;
                     });
                 }
             } catch (e) {}
 
-            // Bekleyen İşlemleri Getir
             const txEl = document.getElementById("adminPendingTxList");
             txEl.innerHTML = "";
             try {
@@ -1086,20 +1166,20 @@
                 const tData = await tRes.json();
                 if (tData) {
                     Object.entries(tData).reverse().forEach(([key, tx]) => {
-                        if (tx.status === "Bekliyor") {
+                        if (tx.status === "Pending") {
                             txEl.innerHTML += `
                                 <div class="admin-user-card" style="border-color:var(--emerald);">
-                                    <div><strong>@${tx.username}</strong> — ${tx.type === "deposit" ? "📥 Yatırma" : "📤 Çekme"}: <strong>${tx.amount} ${tx.unit}</strong></div>
-                                    <div style="font-size:10px; color:var(--text-muted); margin:3px 0;">Cüzdan: ${tx.wallet}</div>
+                                    <div><strong>@${tx.username}</strong> — ${tx.type === "deposit" ? "📥 Deposit" : "📤 Withdrawal"}: <strong>${tx.amount} ${tx.unit}</strong></div>
+                                    <div style="font-size:10px; color:var(--text-muted); margin:3px 0;">Wallet: ${tx.wallet}</div>
                                     <div style="display:flex; gap:6px; margin-top:4px;">
-                                        <button class="btn-go" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Onaylandı')">Onayla</button>
-                                        <button class="btn-go" style="background:#991b1b;" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Reddedildi')">Reddet</button>
+                                        <button class="btn-go" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Approved')">Approve</button>
+                                        <button class="btn-go" style="background:#991b1b;" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Rejected')">Reject</button>
                                     </div>
                                 </div>`;
                         }
                     });
                 }
-                if (!txEl.innerHTML) txEl.innerHTML = "<div style='font-size:11px; color:var(--text-muted);'>Bekleyen talep yok.</div>";
+                if (!txEl.innerHTML) txEl.innerHTML = "<div style='font-size:11px; color:var(--text-muted);'>No pending requests.</div>";
             } catch (e) {}
         }
 
@@ -1110,8 +1190,7 @@
                 body: JSON.stringify({ status: newStatus })
             });
 
-            // Yatırma onaylandıysa veya Çekme reddedildiyse bakiyeye ekle/iade et
-            if ((type === "deposit" && newStatus === "Onaylandı") || (type === "withdraw" && newStatus === "Reddedildi")) {
+            if ((type === "deposit" && newStatus === "Approved") || (type === "withdraw" && newStatus === "Rejected")) {
                 const uRes = await fetch(`${DB_ROOT}/users/${targetUid}.json`);
                 const uData = await uRes.json();
                 if (uData) {
@@ -1130,7 +1209,7 @@
         function openModal(id) { document.getElementById(id).style.display = "flex"; }
         function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
-        function switchTab(name, el) {
+                function switchTab(name, el) {
             document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
             document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
             document.getElementById("tab-" + name).classList.add("active");
@@ -1138,7 +1217,16 @@
             if (name === "wallet") loadUserTransactions();
         }
 
+        const sampleUsers = ["@NordicNode", "@BalticMiner", "@EstCore", "@CryptoPulse", "@VeloHash"];
+        setInterval(() => {
+            document.getElementById("pingDisplay").innerText = (Math.floor(Math.random() * 35) + 22) + "ms • ONLINE";
+            const u = sampleUsers[Math.floor(Math.random() * sampleUsers.length)];
+            const val = (Math.random() * 28 + 3.2).toFixed(2);
+            document.getElementById("liveTicker").innerHTML = `<strong>${u}</strong> <span style="color:var(--gold); font-weight:700;">${val}</span> collected`;
+        }, 5500);
+
         initApp();
     </script>
 </body>
 </html>
+
