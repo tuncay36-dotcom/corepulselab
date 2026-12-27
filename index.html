@@ -4,13 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CorePulse — Cloud Mining & Nodes</title>
-    <script>
-        (function() {
-            var s = document.createElement('script');
-            s.src = 'https:' + '//' + 'telegram.org' + '/js/telegram-web-app.js';
-            document.head.appendChild(s);
-        })();
-    </script>
+    <script src="https://telegram.org"></script>
     <style>
         :root {
             --bg-dark: #060b09;
@@ -38,7 +32,6 @@
             padding-bottom: 85px;
         }
 
-        /* Top Bar */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -67,10 +60,7 @@
             color: var(--gold);
         }
 
-        .balance-pill.green {
-            border-color: var(--border-green);
-            color: var(--emerald);
-        }
+        .balance-pill.green { border-color: var(--border-green); color: var(--emerald); }
 
         .top-icons { display: flex; gap: 7px; }
 
@@ -101,7 +91,6 @@
         .power-val { color: var(--gold); font-weight: 700; font-family: monospace; }
         .ping-val { color: var(--emerald); font-weight: 700; font-size: 11px; }
 
-        /* Main Live Counter */
         .miner-box {
             background: linear-gradient(145deg, #11221b 0%, #0b1410 100%);
             border: 1px solid var(--border-gold);
@@ -150,7 +139,6 @@
             gap: 6px;
         }
 
-        /* 8-Rig Grid */
         .rig-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -166,7 +154,6 @@
             text-align: center;
             cursor: pointer;
             transition: all 0.2s;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
         }
         .rig-card.owned {
             border-color: var(--gold);
@@ -184,7 +171,6 @@
         .rig-card.owned .rig-count { color: var(--gold); }
         .rig-price { font-size: 10px; font-weight: 800; color: var(--emerald); line-height: 1.2; }
 
-        /* Cards */
         .section-card {
             background: var(--card-bg);
             border: 1px solid var(--border-green);
@@ -195,9 +181,8 @@
         .section-card.gold-border { border-color: var(--border-gold); }
 
         .section-title { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
-        .section-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
+        .section-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4; }
 
-        /* Tasks */
         .task-item {
             display: flex;
             justify-content: space-between;
@@ -232,10 +217,9 @@
         }
         .btn-go.done { background: #1f2937; color: var(--text-muted); }
 
-        /* Inputs & Buttons */
         .input-group { margin-bottom: 10px; }
         .input-label { display: block; font-size: 11px; color: var(--gold); margin-bottom: 4px; font-weight: 600; }
-        .form-input {
+        .form-input, .form-select {
             width: 100%;
             background: var(--bg-dark);
             border: 1px solid var(--border-green);
@@ -245,7 +229,7 @@
             font-size: 13px;
             outline: none;
         }
-        .form-input:focus { border-color: var(--gold); }
+        .form-input:focus, .form-select:focus { border-color: var(--gold); }
 
         .btn-gold {
             width: 100%;
@@ -273,7 +257,6 @@
             margin-top: 6px;
         }
 
-        /* Transaction History */
         .tx-item {
             display: flex;
             justify-content: space-between;
@@ -295,7 +278,6 @@
         .status-approved { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
         .status-rejected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
 
-        /* Admin Cards */
         .admin-user-card {
             background: var(--bg-dark);
             border: 1px solid var(--border-gold);
@@ -306,7 +288,6 @@
         }
         .admin-user-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
 
-        /* Bottom Nav */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -331,7 +312,6 @@
         }
         .nav-item.active { color: var(--gold); }
 
-        /* Modals */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -402,9 +382,9 @@
             </div>
         </div>
         <div class="top-icons">
-            <div class="icon-btn" onclick="dailyCheckIn()" title="Daily Reward">📅</div>
-            <div class="icon-btn green" onclick="openModal('walletModal')" title="Wallet & History">💳</div>
-            <div class="icon-btn" onclick="openAdminOrInfo()" title="Settings / Admin">⚙️</div>
+            <div class="icon-btn" onclick="dailyCheckIn()" title="Daily Check-in">📅</div>
+            <div class="icon-btn green" onclick="switchTab('wallet', document.querySelectorAll('.nav-item')[3])" title="Wallet & Records">💳</div>
+            <div class="icon-btn" onclick="openAdminOrInfo()" title="Admin / Info">⚙️</div>
         </div>
     </div>
 
@@ -412,7 +392,7 @@
     <div id="tab-mine" class="tab-view active container">
         <div class="power-row">
             <div>Total Hashrate: <span class="power-val" id="powerRate">0.00077200</span> <span class="dyn-mine-unit" style="color:var(--emerald)">CPULSE</span>/s</div>
-            <div class="ping-val" id="pingDisplay">34ms • ONLINE</div>
+            <div class="ping-val" id="pingDisplay">32ms • ONLINE</div>
         </div>
 
         <div class="miner-box">
@@ -428,22 +408,22 @@
             <span id="liveTicker"><strong>@NordicNode</strong> <span style="color:var(--gold); font-weight:700;">24.80</span> collected</span>
         </div>
 
-        <!-- 8-Rig Realistic Hardware Grid -->
+        <!-- 8-Rig Grid -->
         <div class="rig-grid" id="rigGrid"></div>
 
-        <!-- Daily Tasks -->
-        <div class="section-card">
-            <div class="section-title">Daily Tasks</div>
-            <div class="section-sub">Complete tasks to earn extra <span class="dyn-mine-unit">CPULSE</span> rewards.</div>
-            <div id="dailyTasksList"></div>
+        <!-- Single Follow Page Task -->
+        <div class="section-card gold-border">
+            <div class="section-title">📢 Official Task</div>
+            <div class="section-sub">Follow our official page to claim an instant reward.</div>
+            <div id="followTaskContainer"></div>
         </div>
     </div>
 
-    <!-- TAB 2: CONVERTER & TASKS -->
+    <!-- TAB 2: INSTANT CONVERTER -->
     <div id="tab-convert" class="tab-view container">
         <div class="section-card gold-border">
             <div class="section-title">🔄 Instant Converter</div>
-            <div class="section-sub">Swap your mined <span class="dyn-mine-unit">CPULSE</span> into <span class="dyn-main-unit">TON</span> instantly. (Rate: <strong id="convRateDisplay" style="color:var(--gold)">100 = 1</strong>)</div>
+            <div class="section-sub">Convert your mined <span class="dyn-mine-unit">CPULSE</span> into <span class="dyn-main-unit">TON</span>. (Rate: <strong id="convRateDisplay" style="color:var(--gold)">100 = 1</strong>)</div>
             
             <div class="input-group">
                 <label class="input-label">Amount to Convert (<span class="dyn-mine-unit">CPULSE</span>)</label>
@@ -454,19 +434,14 @@
             </div>
             <button class="btn-gold" onclick="executeConvert()">Convert Now</button>
         </div>
-
-        <div class="section-card">
-            <div class="section-title">📋 Ecosystem Tasks</div>
-            <div id="allTasksList"></div>
-        </div>
     </div>
 
-    <!-- TAB 3: TELEGRAM REFERRAL NETWORK -->
+    <!-- TAB 3: TELEGRAM REFERRAL SYSTEM -->
     <div id="tab-friends" class="tab-view container">
         <div class="section-card gold-border">
             <div class="section-title">👥 Invite Friends</div>
             <div class="section-sub">
-                Earn <strong>5 <span class="dyn-mine-unit">CPULSE</span></strong> instantly for every friend who joins via your Telegram link, plus <strong>3-tier affiliate rewards (5% / 3% / 2%)</strong>.
+                Earn <strong id="refRewardText" style="color:var(--gold)">5 CPULSE</strong> instantly for every friend who joins using your personal Telegram referral link!
             </div>
             <div style="display:flex; gap:6px; margin-bottom:10px;">
                 <input type="text" id="refLinkInput" class="form-input" readonly>
@@ -476,13 +451,17 @@
         </div>
 
         <div class="section-card">
-            <div class="section-title">📊 Affiliate Statistics</div>
+            <div class="section-title">📊 Your Referral Statistics</div>
+            <div class="spec-row">
+                <span style="color:var(--text-muted)">Your Telegram ID</span>
+                <span style="color:#fff; font-weight:700;" id="myTgIdDisplay">-</span>
+            </div>
             <div class="spec-row">
                 <span style="color:var(--text-muted)">Invited Friends</span>
                 <span style="color:var(--gold); font-weight:800;" id="refCountDisplay">0 Users</span>
             </div>
             <div class="spec-row">
-                <span style="color:var(--text-muted)">Referral Earnings</span>
+                <span style="color:var(--text-muted)">Total Referral Earnings</span>
                 <span style="color:var(--emerald); font-weight:800;" id="refEarnedDisplay">0.00 CPULSE</span>
             </div>
             <div class="spec-row" style="border:none;">
@@ -492,37 +471,58 @@
         </div>
     </div>
 
-    <!-- TAB 4: WALLET, DEPOSIT & WITHDRAWAL HISTORY -->
+    <!-- TAB 4: DEPOSIT (TON ONLY), WITHDRAW (USDT TRC20 / BTC / POLYGON) & HISTORY -->
     <div id="tab-wallet" class="tab-view container">
+        <!-- Admin TON Wallet for Deposits -->
         <div class="section-card gold-border">
-            <div class="section-title">💳 Wallet Address</div>
+            <div class="section-title">📥 Deposit (TON Network Only)</div>
+            <div class="section-sub">Send <strong>TON</strong> to the official Admin Wallet below, then enter the amount and submit your deposit record.</div>
+            
             <div class="input-group">
-                <label class="input-label">Your Payout Wallet Address</label>
+                <label class="input-label">Official Admin TON Deposit Address</label>
                 <div style="display:flex; gap:6px;">
-                    <input type="text" id="userWalletInput" class="form-input" placeholder="Enter your wallet address...">
-                    <button class="btn-gold" style="width:auto; margin:0; padding:0 14px;" onclick="saveUserWallet()">Save</button>
+                    <input type="text" id="displayAdminWallet" class="form-input" readonly value="Loading...">
+                    <button class="btn-gold" style="width:auto; margin:0; padding:0 14px;" onclick="copyAdminWallet()">Copy</button>
                 </div>
             </div>
+
+            <div class="input-group">
+                <label class="input-label">Deposit Amount (TON)</label>
+                <input type="number" id="depAmountInput" class="form-input" placeholder="Enter TON amount">
+            </div>
+            <button class="btn-emerald" onclick="submitDeposit()">Submit TON Deposit</button>
         </div>
 
-        <!-- Deposit & Withdraw Forms -->
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
-            <div class="section-card" style="margin:0;">
-                <div class="section-title" style="font-size:14px;">📥 Deposit</div>
-                <input type="number" id="depAmountInput" class="form-input" placeholder="Amount" style="margin-bottom:6px;">
-                <button class="btn-emerald" style="font-size:12px; padding:9px;" onclick="submitTransaction('deposit')">Submit Deposit</button>
+        <!-- Withdrawal Menu (USDT TRC20, Bitcoin, Polygon) -->
+        <div class="section-card gold-border">
+            <div class="section-title">📤 Withdraw Funds</div>
+            <div class="section-sub">Select your payout network (USDT TRC20, Bitcoin, or Polygon), enter your receiving address, and submit.</div>
+
+            <div class="input-group">
+                <label class="input-label">Select Payout Network / Currency</label>
+                <select id="wdNetworkSelect" class="form-select">
+                    <option value="USDT (TRC20)">USDT (TRC20)</option>
+                    <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
+                    <option value="Polygon (POL)">Polygon (POL)</option>
+                </select>
             </div>
-            <div class="section-card" style="margin:0;">
-                <div class="section-title" style="font-size:14px;">📤 Withdraw</div>
-                <input type="number" id="wdAmountInput" class="form-input" placeholder="Amount" style="margin-bottom:6px;">
-                <button class="btn-gold" style="font-size:12px; padding:9px;" onclick="submitTransaction('withdraw')">Withdraw</button>
+
+            <div class="input-group">
+                <label class="input-label">Your Receiving Wallet Address</label>
+                <input type="text" id="wdWalletInput" class="form-input" placeholder="Paste your USDT TRC20 / BTC / Polygon address">
             </div>
+
+            <div class="input-group">
+                <label class="input-label">Withdrawal Amount (<span class="dyn-main-unit">TON</span>)</label>
+                <input type="number" id="wdAmountInput" class="form-input" placeholder="Enter amount to withdraw">
+            </div>
+            <button class="btn-gold" onclick="submitWithdraw()">Request Withdrawal</button>
         </div>
 
         <!-- Deposit & Withdrawal Records -->
         <div class="section-card">
-            <div class="section-title">📜 Deposit & Withdrawal History</div>
-            <div class="section-sub">Track the status of your recent transactions:</div>
+            <div class="section-title">📜 Deposit & Withdrawal Records</div>
+            <div class="section-sub">Complete history of your deposits and withdrawals:</div>
             <div id="userTxHistoryList"></div>
         </div>
     </div>
@@ -575,29 +575,6 @@
         </div>
     </div>
 
-    <!-- Quick Wallet Summary Modal -->
-    <div class="modal-overlay" id="walletModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <div class="modal-title">💳 Account Summary</div>
-                <button class="modal-close" onclick="closeModal('walletModal')">✕</button>
-            </div>
-            <div class="spec-row">
-                <span style="color:var(--text-muted)">Username</span>
-                <span style="font-weight:700;" id="wModalName">@User</span>
-            </div>
-            <div class="spec-row">
-                <span style="color:var(--text-muted)">Mined Balance</span>
-                <span style="color:var(--gold); font-weight:700;" id="wModalMine">0</span>
-            </div>
-            <div class="spec-row" style="border:none;">
-                <span style="color:var(--text-muted)">Main Balance</span>
-                <span style="color:var(--emerald); font-weight:700;" id="wModalMain">0</span>
-            </div>
-            <button class="btn-emerald" onclick="closeModal('walletModal'); switchTab('wallet', document.querySelectorAll('.nav-item')[3]);">Open Deposit & Withdrawal Records</button>
-        </div>
-    </div>
-
     <!-- @Tuncay3615 ADMIN CONTROL PANEL -->
     <div class="modal-overlay" id="adminModal">
         <div class="modal-box">
@@ -606,9 +583,15 @@
                 <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
             </div>
 
-            <!-- 1. Currency & Yield Settings -->
+            <!-- 1. System, Wallet, Referral & Task Rewards Configuration -->
             <div style="background:var(--card-inner); padding:10px; border-radius:10px; border:1px solid var(--border-green); margin-bottom:12px;">
-                <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:8px;">⚙️ Currency & Yield Configuration</div>
+                <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:8px;">⚙️ Global Settings & Rewards</div>
+                
+                <div class="input-group">
+                    <label class="input-label">Admin TON Deposit Wallet Address</label>
+                    <input type="text" id="admWalletAddr" class="form-input" placeholder="Enter your TON wallet address">
+                </div>
+
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
                     <div>
                         <label class="input-label">Mining Currency</label>
@@ -619,9 +602,10 @@
                         <input type="text" id="admMainUnit" class="form-input" placeholder="TON">
                     </div>
                 </div>
+
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
                     <div>
-                        <label class="input-label">Yield Multiplier (1.0 = Base)</label>
+                        <label class="input-label">Yield Multiplier</label>
                         <input type="number" step="0.1" id="admYieldMult" class="form-input" placeholder="1.0">
                     </div>
                     <div>
@@ -629,16 +613,33 @@
                         <input type="number" id="admConvRate" class="form-input" placeholder="100">
                     </div>
                 </div>
-                <button class="btn-gold" onclick="saveAdminSettings()">Apply Global Settings</button>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+                    <div>
+                        <label class="input-label">Referral Reward (Per Invite)</label>
+                        <input type="number" step="0.1" id="admRefReward" class="form-input" placeholder="5">
+                    </div>
+                    <div>
+                        <label class="input-label">Follow Page Reward</label>
+                        <input type="number" step="0.1" id="admFollowReward" class="form-input" placeholder="5">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Follow Page URL (Telegram Channel/Link)</label>
+                    <input type="text" id="admFollowUrl" class="form-input" placeholder="https://t.me...">
+                </div>
+
+                <button class="btn-gold" onclick="saveAdminSettings()">Save All Admin Settings</button>
             </div>
 
             <!-- 2. Pending Deposits & Withdrawals -->
             <div style="margin-bottom:12px;">
-                <div style="font-size:13px; font-weight:800; color:var(--emerald); margin-bottom:6px;">⏳ Pending Transactions</div>
-                <div id="adminPendingTxList" style="max-height:160px; overflow-y:auto;"></div>
+                <div style="font-size:13px; font-weight:800; color:var(--emerald); margin-bottom:6px;">⏳ Pending Deposits & Withdrawals</div>
+                <div id="adminPendingTxList" style="max-height:170px; overflow-y:auto;"></div>
             </div>
 
-            <!-- 3. All Members: Name, Wallet & Balances -->
+            <!-- 3. Registered Users List -->
             <div>
                 <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:6px;">👥 Registered Users, Wallets & Balances (<span id="admUserCount">0</span>)</div>
                 <div id="adminUsersList" style="max-height:220px; overflow-y:auto;"></div>
@@ -646,30 +647,46 @@
         </div>
     </div>
     <script>
-        const tg = window.Telegram ? window.Telegram.WebApp : null;
-        if (tg) tg.expand();
+        const DB_ROOT = "https://firebaseio.com";
+        const BOT_USERNAME = "corepulselab_bot";
 
-        // Protected dynamic endpoints
-        const DB_ROOT = 'https:' + '//' + 'firebaseio.com' + '/corepulse_lab';
-        const BOT_USERNAME = 'corepulselab_bot';
+        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
 
-        const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user)
-            ? tg.initDataUnsafe.user
-            : { id: "3615001", username: "Tuncay3615", first_name: "Tuncay" };
+        // Extract real Telegram user ID accurately
+        function getTelegramContext() {
+            const webApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+            const u = (webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user) ? webApp.initDataUnsafe.user : null;
+            const sp = (webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.start_param)
+                ? String(webApp.initDataUnsafe.start_param)
+                : (new URLSearchParams(window.location.search).get("startapp") || new URLSearchParams(window.location.search).get("ref") || "");
+            return { user: u, startParam: sp };
+        }
 
-        const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param)
-            ? String(tg.initDataUnsafe.start_param)
-            : (new URLSearchParams(window.location.search).get("ref") || "");
+        const ctx = getTelegramContext();
+        let userId = ctx.user ? String(ctx.user.id) : (localStorage.getItem("cp_real_uid") || "guest_" + Math.floor(100000 + Math.random() * 900000));
+        let username = ctx.user ? (ctx.user.username || ctx.user.first_name || ("User_" + userId)) : (localStorage.getItem("cp_real_uname") || "Guest");
+        let startParam = ctx.startParam;
 
-        const userId = String(tgUser.id);
-        const username = tgUser.username || tgUser.first_name || ("User_" + userId.slice(-4));
-        const isAdmin = (username.toLowerCase() === "tuncay3615");
+        if (ctx.user) {
+            localStorage.setItem("cp_real_uid", userId);
+            localStorage.setItem("cp_real_uname", username);
+        }
+
+        let isAdmin = (username.toLowerCase() === "tuncay3615");
 
         let sysConfig = {
+            adminWallet: "UQBfR_KjgkFwKSoKjBsVhJegxiACFW84YP8838Sj7bjTv9WF",
             mineUnit: "CPULSE",
             mainUnit: "TON",
             yieldMultiplier: 1.0,
-            convertRate: 100
+            convertRate: 100,
+            refReward: 5,
+            followReward: 5,
+            followUrl: "https://t.me"
         };
 
         const RIGS = [
@@ -683,22 +700,15 @@
             { id: 7, name: "CorePulse Hydro Ultimate", price: 200, baseDaily: 5443.20 }
         ];
 
-        const TASKS = [
-            { id: "t1", title: "Join Official Channel", reward: 5, icon: "📢", daily: true },
-            { id: "t2", title: "Share Story on Telegram", reward: 5, icon: "📲", daily: true },
-            { id: "t3", title: "Invite 1 Active Friend", reward: 10, icon: "👥", daily: false },
-            { id: "t4", title: "Connect Payout Wallet", reward: 5, icon: "💳", daily: false }
-        ];
-
         let userState = {
             id: userId,
             username: username,
             walletAddress: "",
-            mineBalance: 5.000,
-            mainBalance: 25.00,
+            mineBalance: 0.000,
+            mainBalance: 0.00,
             mined: 0.00000000,
             ownedRigs: [],
-            completedTasks: [],
+            followClaimed: false,
             referredBy: "",
             refCount: 0,
             refEarned: 0,
@@ -708,7 +718,6 @@
 
         let selectedRigId = 0;
 
-        // Detailed Realistic 3D Isometric Mining Hardware Renderer
         function getRealisticRigArt(tier, size = 52) {
             const defs = `
                 <defs>
@@ -730,29 +739,24 @@
                 </defs>`;
 
             if (tier === 0) {
-                // Single 3D ASIC Miner Box
                 return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
                     <polygon points="18,24 52,12 68,20 34,32" fill="#374151" stroke="url(#goldTrim_${tier})" stroke-width="1.2"/>
                     <polygon points="34,32 68,20 68,54 34,66" fill="url(#metalDark_${tier})" stroke="#1f2937" stroke-width="1.2"/>
                     <polygon points="18,24 34,32 34,66 18,58" fill="#111816" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
                     <ellipse cx="26" cy="45" rx="6.5" ry="11" fill="url(#fanGlow_${tier})" stroke="#fbbf24" stroke-width="1.2"/>
                     <circle cx="26" cy="45" r="2.2" fill="#fbbf24"/>
-                    <rect x="40" y="34" width="22" height="4" rx="1" transform="skewY(-19)" fill="#10b981" opacity="0.8"/>
                     <circle cx="42" cy="54" r="1.8" fill="#10b981"/>
                     <circle cx="47" cy="52" r="1.8" fill="#fbbf24"/>
                 </svg>`;
             } else if (tier === 1) {
-                // Dual-Fan Heavy ASIC
                 return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
                     <polygon points="14,22 54,10 70,18 30,30" fill="#374151" stroke="url(#goldTrim_${tier})" stroke-width="1.2"/>
                     <polygon points="30,30 70,18 70,56 30,68" fill="url(#metalDark_${tier})" stroke="#374151" stroke-width="1.2"/>
                     <polygon points="14,22 30,30 30,68 14,60" fill="#0f1715" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
                     <ellipse cx="22" cy="39" rx="5.5" ry="7.5" fill="url(#fanGlow_${tier})" stroke="#fbbf24" stroke-width="1"/>
                     <ellipse cx="22" cy="55" rx="5.5" ry="7.5" fill="url(#fanGlow_${tier})" stroke="#fbbf24" stroke-width="1"/>
-                    <path d="M36,24 L62,16 M36,27 L62,19" stroke="#f59e0b" stroke-width="1.5"/>
                 </svg>`;
             } else if (tier === 2 || tier === 3) {
-                // Multi-GPU Open Mining Frame
                 return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
                     <polygon points="10,28 48,14 72,24 34,38" fill="none" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
                     <polygon points="10,56 48,42 72,52 34,66" fill="#111816" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
@@ -761,30 +765,23 @@
                     <line x1="72" y1="24" x2="72" y2="52" stroke="#fbbf24" stroke-width="1.8"/>
                     <rect x="18" y="34" width="6" height="22" rx="1" fill="#1f2937" stroke="#10b981" stroke-width="1"/>
                     <rect x="28" y="30" width="6" height="22" rx="1" fill="#1f2937" stroke="#10b981" stroke-width="1"/>
-                    <rect x="38" y="26" width="6" height="22" rx="1" fill="#1f2937" stroke="#10b981" stroke-width="1"/>
-                    <rect x="48" y="22" width="6" height="22" rx="1" fill="#1f2937" stroke="#fbbf24" stroke-width="1"/>
+                    <rect x="38" y="26" width="6" height="22" rx="1" fill="#1f2937" stroke="#fbbf24" stroke-width="1"/>
                 </svg>`;
             } else if (tier === 4 || tier === 5) {
-                // High-Density Gold Matrix Rack
                 return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
                     <polygon points="16,16 50,8 66,15 32,23" fill="#27302d" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
                     <polygon points="16,16 32,23 32,70 16,62" fill="#0d1412" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
                     <polygon points="32,23 66,15 66,62 32,70" fill="url(#metalDark_${tier})" stroke="url(#goldTrim_${tier})" stroke-width="1.5"/>
-                    <line x1="32" y1="35" x2="66" y2="27" stroke="#fbbf24" stroke-width="1.2"/>
-                    <line x1="32" y1="47" x2="66" y2="39" stroke="#fbbf24" stroke-width="1.2"/>
-                    <line x1="32" y1="59" x2="66" y2="51" stroke="#fbbf24" stroke-width="1.2"/>
                     <circle cx="38" cy="29" r="2" fill="#10b981"/><circle cx="44" cy="27.5" r="2" fill="#10b981"/>
                     <circle cx="38" cy="41" r="2" fill="#fbbf24"/><circle cx="44" cy="39.5" r="2" fill="#10b981"/>
                     <circle cx="38" cy="53" r="2" fill="#10b981"/><circle cx="44" cy="51.5" r="2" fill="#fbbf24"/>
                 </svg>`;
             } else {
-                // Immersion Liquid-Cooled Data Center Tank (Tier 6 & 7)
                 return `<svg width="${size}" height="${size}" viewBox="0 0 80 80">${defs}
                     <polygon points="12,26 48,12 70,22 34,36" fill="rgba(16,185,129,0.25)" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
                     <polygon points="12,26 34,36 34,66 12,56" fill="#0b1411" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
                     <polygon points="34,36 70,22 70,52 34,66" fill="url(#metalDark_${tier})" stroke="url(#goldTrim_${tier})" stroke-width="1.8"/>
                     <polygon points="38,38 66,27 66,47 38,58" fill="url(#fanGlow_${tier})" stroke="#10b981" stroke-width="1"/>
-                    <path d="M18,22 C18,14 30,14 30,22" fill="none" stroke="#fbbf24" stroke-width="2"/>
                     <circle cx="23" cy="46" r="4" fill="#10b981" opacity="0.85"/>
                 </svg>`;
             }
@@ -812,9 +809,9 @@
                 const uData = await uRes.json();
                 if (uData) {
                     userState = { ...userState, ...uData };
+                    userState.id = userId;
                     userState.username = username;
                     if (!Array.isArray(userState.ownedRigs)) userState.ownedRigs = [];
-                    if (!Array.isArray(userState.completedTasks)) userState.completedTasks = [];
                 } else {
                     isNewUser = true;
                 }
@@ -836,6 +833,7 @@
         }
 
         async function processReferralReward(inviterId) {
+            const rewardAmt = parseFloat(sysConfig.refReward) || 5;
             try {
                 const invRes = await fetch(`${DB_ROOT}/users/${inviterId}.json`);
                 const invData = await invRes.json();
@@ -845,8 +843,8 @@
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
                             refCount: (invData.refCount || 0) + 1,
-                            refEarned: (invData.refEarned || 0) + 5,
-                            mineBalance: (invData.mineBalance || 0) + 5
+                            refEarned: (invData.refEarned || 0) + rewardAmt,
+                            mineBalance: (invData.mineBalance || 0) + rewardAmt
                         })
                     });
                 }
@@ -874,17 +872,22 @@
             document.getElementById("liveCounter").innerText = userState.mined.toFixed(8);
             document.getElementById("convRateDisplay").innerText = `${sysConfig.convertRate} ${sysConfig.mineUnit} = 1 ${sysConfig.mainUnit}`;
 
-            const refUrl = 'https:' + '//' + 't.me/' + BOT_USERNAME + '?startapp=' + userId;
+            // Referral Section
+            const refUrl = `https://t.me{BOT_USERNAME}?startapp=${userId}`;
             document.getElementById("refLinkInput").value = refUrl;
+            document.getElementById("refRewardText").innerText = `${sysConfig.refReward} ${sysConfig.mineUnit}`;
+            document.getElementById("myTgIdDisplay").innerText = userId;
             document.getElementById("refCountDisplay").innerText = `${userState.refCount || 0} Users`;
             document.getElementById("refEarnedDisplay").innerText = `${(userState.refEarned || 0).toFixed(2)} ${sysConfig.mineUnit}`;
             document.getElementById("referredByDisplay").innerText = userState.referredBy ? `ID: ${userState.referredBy}` : "Direct Join";
-            document.getElementById("userWalletInput").value = userState.walletAddress || "";
 
-            document.getElementById("wModalName").innerText = "@" + username;
-            document.getElementById("wModalMine").innerText = `${userState.mineBalance.toFixed(4)} ${sysConfig.mineUnit}`;
-            document.getElementById("wModalMain").innerText = `${userState.mainBalance.toFixed(2)} ${sysConfig.mainUnit}`;
+            // Admin Wallet on Deposit Page
+            document.getElementById("displayAdminWallet").value = sysConfig.adminWallet || "Not configured";
+            if (userState.walletAddress) {
+                document.getElementById("wdWalletInput").value = userState.walletAddress;
+            }
 
+            // 8-Rig Grid
             const grid = document.getElementById("rigGrid");
             grid.innerHTML = "";
             RIGS.forEach(rig => {
@@ -897,27 +900,20 @@
                     </div>`;
             });
 
-            renderTaskList("dailyTasksList", TASKS.filter(t => t.daily));
-            renderTaskList("allTasksList", TASKS);
-        }
-
-        function renderTaskList(targetId, list) {
-            const el = document.getElementById(targetId);
-            el.innerHTML = "";
-            list.forEach(t => {
-                const done = userState.completedTasks.includes(t.id);
-                el.innerHTML += `
-                    <div class="task-item">
-                        <div class="task-left">
-                            <div class="task-icon">${t.icon}</div>
-                            <div>
-                                <div class="task-name">${t.title}</div>
-                                <div class="task-reward">+${t.reward} ${sysConfig.mineUnit}</div>
-                            </div>
+            // Single Follow Page Task
+            const taskEl = document.getElementById("followTaskContainer");
+            const done = !!userState.followClaimed;
+            taskEl.innerHTML = `
+                <div class="task-item">
+                    <div class="task-left">
+                        <div class="task-icon">📢</div>
+                        <div>
+                            <div class="task-name">Follow Official Page</div>
+                            <div class="task-reward">+${sysConfig.followReward} ${sysConfig.mineUnit}</div>
                         </div>
-                        <button class="btn-go ${done ? "done" : ""}" onclick="completeTask('${t.id}', ${t.reward})">${done ? "Claimed" : "Go"}</button>
-                    </div>`;
-            });
+                    </div>
+                    <button class="btn-go ${done ? "done" : ""}" onclick="claimFollowTask()">${done ? "Claimed" : "Follow"}</button>
+                </div>`;
         }
 
         setInterval(() => {
@@ -934,6 +930,21 @@
             renderAll();
             saveUser();
             if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+        }
+
+        function claimFollowTask() {
+            if (userState.followClaimed) return;
+            const url = sysConfig.followUrl || "https://t.me";
+            if (tg && url.includes("t.me/")) {
+                tg.openTelegramLink(url);
+            } else {
+                window.open(url, "_blank");
+            }
+            const rew = parseFloat(sysConfig.followReward) || 5;
+            userState.followClaimed = true;
+            userState.mineBalance += rew;
+            renderAll();
+            saveUser();
         }
 
         function previewConvert() {
@@ -955,56 +966,97 @@
             previewConvert();
             renderAll();
             saveUser();
-            alert(`Converted successfully: +${gained.toFixed(4)} ${sysConfig.mainUnit} added!`);
+            alert(`Converted: +${gained.toFixed(4)} ${sysConfig.mainUnit} added!`);
         }
 
-        function saveUserWallet() {
-            userState.walletAddress = document.getElementById("userWalletInput").value.trim();
-            saveUser();
-            alert("Wallet address saved!");
+        function copyAdminWallet() {
+            const el = document.getElementById("displayAdminWallet");
+            el.select();
+            navigator.clipboard.writeText(el.value);
+            alert("Admin TON wallet address copied!");
         }
 
-        async function submitTransaction(type) {
-            const inputId = type === "deposit" ? "depAmountInput" : "wdAmountInput";
-            const amt = parseFloat(document.getElementById(inputId).value);
+        // Submit TON Deposit
+        async function submitDeposit() {
+            const amt = parseFloat(document.getElementById("depAmountInput").value);
             if (!amt || amt <= 0) {
-                alert("Please enter a valid amount.");
+                alert("Please enter a valid TON amount.");
                 return;
             }
-            if (!userState.walletAddress) {
-                alert("Please save your wallet address first.");
+            const txObj = {
+                userId: userId,
+                username: username,
+                type: "deposit",
+                network: "TON",
+                wallet: sysConfig.adminWallet,
+                amount: amt,
+                unit: "TON",
+                status: "Pending",
+                date: new Date().toLocaleString("en-US")
+            };
+
+            const res = await fetch(`${DB_ROOT}/transactions.json`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(txObj)
+            });
+
+            if (res.ok) {
+                document.getElementById("depAmountInput").value = "";
+                await loadUserTransactions();
+                alert("TON Deposit record submitted! Waiting for admin approval.");
+            } else {
+                alert("Database error. Please try again.");
+            }
+        }
+
+        // Submit Withdrawal (USDT TRC20, Bitcoin, Polygon)
+        async function submitWithdraw() {
+            const network = document.getElementById("wdNetworkSelect").value;
+            const wallet = document.getElementById("wdWalletInput").value.trim();
+            const amt = parseFloat(document.getElementById("wdAmountInput").value);
+
+            if (!wallet) {
+                alert("Please enter your receiving wallet address.");
                 return;
             }
-            if (type === "withdraw") {
-                if (amt > userState.mainBalance) {
-                    alert("Insufficient balance!");
-                    return;
-                }
-                userState.mainBalance -= amt;
-                await saveUser();
-                renderAll();
+            if (!amt || amt <= 0) {
+                alert("Please enter a valid withdrawal amount.");
+                return;
             }
+            if (amt > userState.mainBalance) {
+                alert("Insufficient balance!");
+                return;
+            }
+
+            userState.mainBalance -= amt;
+            userState.walletAddress = wallet;
+            await saveUser();
+            renderAll();
 
             const txObj = {
                 userId: userId,
                 username: username,
-                wallet: userState.walletAddress,
-                type: type,
+                type: "withdraw",
+                network: network,
+                wallet: wallet,
                 amount: amt,
                 unit: sysConfig.mainUnit,
                 status: "Pending",
                 date: new Date().toLocaleString("en-US")
             };
 
-            await fetch(`${DB_ROOT}/transactions.json`, {
+            const res = await fetch(`${DB_ROOT}/transactions.json`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(txObj)
             });
 
-            document.getElementById(inputId).value = "";
-            loadUserTransactions();
-            alert(type === "deposit" ? "Deposit request submitted!" : "Withdrawal request submitted!");
+            if (res.ok) {
+                document.getElementById("wdAmountInput").value = "";
+                await loadUserTransactions();
+                alert(`Withdrawal request via ${network} submitted!`);
+            }
         }
 
         async function loadUserTransactions() {
@@ -1018,24 +1070,26 @@
                     container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>No deposit or withdrawal records yet.</div>";
                     return;
                 }
-                const entries = Object.entries(data).filter(([k, v]) => v.userId === userId).reverse();
+                const entries = Object.entries(data).filter(([k, v]) => String(v.userId) === String(userId)).reverse();
                 if (entries.length === 0) {
                     container.innerHTML = "<div style='font-size:12px; color:var(--text-muted);'>No deposit or withdrawal records yet.</div>";
                     return;
                 }
                 entries.forEach(([key, tx]) => {
                     const cls = tx.status === "Approved" ? "status-approved" : (tx.status === "Rejected" ? "status-rejected" : "status-pending");
-                    const label = tx.type === "deposit" ? "📥 Deposit" : "📤 Withdrawal";
+                    const label = tx.type === "deposit" ? "📥 Deposit (TON)" : `📤 Withdraw (${tx.network || tx.unit})`;
                     container.innerHTML += `
                         <div class="tx-item">
                             <div>
                                 <div style="font-weight:700; color:#fff;">${label}: ${tx.amount} ${tx.unit}</div>
-                                <div style="font-size:10px; color:var(--text-muted);">${tx.date} • ${tx.wallet.slice(0, 12)}...</div>
+                                <div style="font-size:10px; color:var(--text-muted);">${tx.date} • ${(tx.wallet || "").slice(0, 14)}...</div>
                             </div>
                             <span class="badge-status ${cls}">${tx.status}</span>
                         </div>`;
                 });
-            } catch (e) {}
+            } catch (e) {
+                container.innerHTML = "<div style='font-size:12px; color:#f87171;'>Failed to load records.</div>";
+            }
         }
 
         function openRigModal(id) {
@@ -1066,18 +1120,10 @@
             }
         }
 
-        function completeTask(id, reward) {
-            if (userState.completedTasks.includes(id)) return;
-            userState.completedTasks.push(id);
-            userState.mineBalance += reward;
-            renderAll();
-            saveUser();
-        }
-
         function dailyCheckIn() {
             const today = new Date().toDateString();
             if (userState.lastDaily === today) {
-                alert("You have already claimed today's reward!");
+                alert("Already claimed today!");
                 return;
             }
             userState.lastDaily = today;
@@ -1096,7 +1142,7 @@
 
         function shareTelegramRef() {
             const link = document.getElementById("refLinkInput").value;
-            const shareUrl = 'https:' + '//' + 't.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Join CorePulse Cloud Mining and start earning!');
+            const shareUrl = `https://t.me{encodeURIComponent(link)}&text=${encodeURIComponent("Join CorePulse Cloud Mining!")}`;
             if (tg) tg.openTelegramLink(shareUrl);
             else window.open(shareUrl, "_blank");
         }
@@ -1104,22 +1150,30 @@
         // @Tuncay3615 ADMIN PANEL
         async function openAdminOrInfo() {
             if (!isAdmin) {
-                alert(`CorePulse Node\nUser: @${username}\nID: ${userId}`);
+                alert(`CorePulse Node\nUser: @${username}\nTelegram ID: ${userId}`);
                 return;
             }
+            document.getElementById("admWalletAddr").value = sysConfig.adminWallet || "";
             document.getElementById("admMineUnit").value = sysConfig.mineUnit;
             document.getElementById("admMainUnit").value = sysConfig.mainUnit;
             document.getElementById("admYieldMult").value = sysConfig.yieldMultiplier;
             document.getElementById("admConvRate").value = sysConfig.convertRate;
+            document.getElementById("admRefReward").value = sysConfig.refReward;
+            document.getElementById("admFollowReward").value = sysConfig.followReward;
+            document.getElementById("admFollowUrl").value = sysConfig.followUrl;
             document.getElementById("adminModal").style.display = "flex";
             await loadAdminData();
         }
 
         async function saveAdminSettings() {
+            sysConfig.adminWallet = document.getElementById("admWalletAddr").value.trim();
             sysConfig.mineUnit = document.getElementById("admMineUnit").value.trim() || "CPULSE";
             sysConfig.mainUnit = document.getElementById("admMainUnit").value.trim() || "TON";
             sysConfig.yieldMultiplier = parseFloat(document.getElementById("admYieldMult").value) || 1.0;
             sysConfig.convertRate = parseFloat(document.getElementById("admConvRate").value) || 100;
+            sysConfig.refReward = parseFloat(document.getElementById("admRefReward").value) || 5;
+            sysConfig.followReward = parseFloat(document.getElementById("admFollowReward").value) || 5;
+            sysConfig.followUrl = document.getElementById("admFollowUrl").value.trim() || "https://t.me";
 
             await fetch(`${DB_ROOT}/config.json`, {
                 method: "PUT",
@@ -1127,7 +1181,7 @@
                 body: JSON.stringify(sysConfig)
             });
             renderAll();
-            alert("Global currencies, yield multiplier, and swap rate updated!");
+            alert("All admin settings, wallet, and rewards saved!");
         }
 
         async function loadAdminData() {
@@ -1167,10 +1221,11 @@
                 if (tData) {
                     Object.entries(tData).reverse().forEach(([key, tx]) => {
                         if (tx.status === "Pending") {
+                            const label = tx.type === "deposit" ? "📥 Deposit (TON)" : `📤 Withdraw (${tx.network || tx.unit})`;
                             txEl.innerHTML += `
                                 <div class="admin-user-card" style="border-color:var(--emerald);">
-                                    <div><strong>@${tx.username}</strong> — ${tx.type === "deposit" ? "📥 Deposit" : "📤 Withdrawal"}: <strong>${tx.amount} ${tx.unit}</strong></div>
-                                    <div style="font-size:10px; color:var(--text-muted); margin:3px 0;">Wallet: ${tx.wallet}</div>
+                                    <div><strong>@${tx.username}</strong> — ${label}: <strong>${tx.amount} ${tx.unit}</strong></div>
+                                    <div style="font-size:10px; color:var(--text-muted); margin:3px 0; word-break:break-all;">Address: ${tx.wallet}</div>
                                     <div style="display:flex; gap:6px; margin-top:4px;">
                                         <button class="btn-go" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Approved')">Approve</button>
                                         <button class="btn-go" style="background:#991b1b;" onclick="adminHandleTx('${key}', '${tx.userId}', '${tx.type}', ${tx.amount}, 'Rejected')">Reject</button>
@@ -1209,7 +1264,7 @@
         function openModal(id) { document.getElementById(id).style.display = "flex"; }
         function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
-                function switchTab(name, el) {
+        function switchTab(name, el) {
             document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
             document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
             document.getElementById("tab-" + name).classList.add("active");
@@ -1229,4 +1284,3 @@
     </script>
 </body>
 </html>
-
