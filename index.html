@@ -798,10 +798,10 @@
             const today = new Date().toDateString();
             if (userState.lastDaily === today) { alert("Already claimed today!"); return; }
             userState.lastDaily = today;
-            userState.mineBalance += 10;
+            userState.mineBalance += 0.05;
             renderAll();
             saveUser();
-            alert("Daily Bonus: +10 " + sysConfig.mineUnit + " added!");
+            alert("Daily Bonus: +0.05 " + sysConfig.mineUnit + " added!");
         }
 
         function copyRefLink() {
